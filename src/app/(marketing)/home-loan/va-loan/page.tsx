@@ -115,7 +115,7 @@ const config: ProductPageConfig = {
         ],
         [
           "Loan Limit",
-          "None with full entitlement. With entitlement still tied to another VA loan, the county conforming limit applies ($832,750 in most Florida counties for 2026; $990,150 in Monroe)",
+          "None with full entitlement. With entitlement still tied to another VA loan, the county conforming limit applies ($855,400 in most Florida counties for 2027; $1,035,000 in Monroe)",
         ],
         [
           "Income Review",
@@ -403,7 +403,7 @@ const config: ProductPageConfig = {
         },
         {
           category: "Loan Limits",
-          title: "Florida Conforming Loan Limits by County (2026)",
+          title: "Florida Conforming Loan Limits by County (2027)",
           description:
             "The limits that apply when part of your VA entitlement is still in use.",
           href: "/learn/florida-conforming-loan-limits-by-county",
@@ -427,7 +427,7 @@ const config: ProductPageConfig = {
     {
       question: "Is there a VA loan limit in Florida?",
       answer:
-        "Not if you have full entitlement. Since 2020, veterans with full entitlement can borrow with $0 down at any price their income supports. If part of your entitlement is tied to another VA loan, the county conforming limit is used to figure your down payment: $832,750 in most Florida counties for 2026 and $990,150 in Monroe County.",
+        "Not if you have full entitlement. Since 2020, veterans with full entitlement can borrow with $0 down at any price their income supports. If part of your entitlement is tied to another VA loan, the county conforming limit is used to figure your down payment: $855,400 in most Florida counties for 2027 and $1,035,000 in Monroe County.",
     },
     {
       question: "Who doesn't have to pay the VA funding fee?",

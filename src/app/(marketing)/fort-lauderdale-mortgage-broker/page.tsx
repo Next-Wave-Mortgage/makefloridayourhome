@@ -86,7 +86,7 @@ const localCards = [
   {
     title: "Loan Limits Are Higher Here",
     description:
-      "For 2026, Broward County's FHA limit is $667,000 for a single-family home, and the conforming limit is $832,750. Above that, you're in jumbo territory — common in waterfront Fort Lauderdale neighborhoods, and a place where comparing lenders really pays off.",
+      "For 2027, Broward County's FHA limit is $672,750 for a single-family home, and the conforming limit is $855,400. Above that, you're in jumbo territory — common in waterfront Fort Lauderdale neighborhoods, and a place where comparing lenders really pays off.",
     href: "/learn/florida-fha-loan-limits",
     linkText: "See every county's FHA limit",
   },
@@ -126,7 +126,7 @@ const loanRows = [
   ["FHA", "First-time buyers, lower credit scores, 3.5% down"],
   ["Conventional", "Good credit, as little as 3% down, and PMI that can be removed as you build equity"],
   ["VA", "Veterans and active-duty service members, $0 down"],
-  ["Jumbo", "Loans above $832,750 — waterfront and luxury homes"],
+  ["Jumbo", "Loans above $855,400 — waterfront and luxury homes"],
   ["Bank Statement / Non-QM", "Self-employed buyers whose tax returns understate income"],
   ["DSCR", "Investors qualifying on rental income, including LLC purchases"],
   ["Down Payment Assistance", "Eligible first-time buyers who need help with cash to close"],
@@ -266,7 +266,7 @@ const webPageSchema = {
   reviewedBy: { "@id": philPersonId },
   publisher: { "@id": organizationId },
   primaryImageOfPage: `${siteConfig.url}/images/heroes/fort-lauderdale-mortgage-broker-hero.webp`,
-  dateModified: "2026-09-28",
+  dateModified: "2026-12-08",
 };
 
 const breadcrumbSchema = {

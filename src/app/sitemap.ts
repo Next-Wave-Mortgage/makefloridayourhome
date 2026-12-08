@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/home-loan/fha-loan`,
-      lastModified: new Date("2026-10-29"),
+      lastModified: new Date("2026-12-08"),
       changeFrequency: "weekly",
       priority: 0.9,
     },

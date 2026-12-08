@@ -142,21 +142,26 @@ const config: ProductPageConfig = {
       type: "table",
       heading: (
         <>
-          2026 FHA <span className="text-brand-green">Loan Limits</span> by
+          2027 FHA <span className="text-brand-green">Loan Limits</span> by
           County
         </>
       ),
       intro:
-        "FHA loan limits vary by county and property type. Here are the limits for Florida's most popular areas.",
-      headers: ["County", "2026 FHA Limit (1-Unit)"],
+        "FHA loan limits vary by county and property type. Here are the 2027 limits for Florida's most popular areas, for FHA case numbers assigned on or after January 1, 2027.",
+      headers: ["County", "2027 FHA Limit (1-Unit)"],
       rows: [
-        ["Most Florida counties (51 of 67)", "$541,287"],
-        ["Duval, St. Johns, Clay, Nassau (Jacksonville area)", "$580,750"],
-        ["Miami-Dade, Broward, Palm Beach", "$667,000"],
-        ["Collier (Naples)", "$764,750"],
-        ["Monroe (Key West)", "$990,150"],
+        ["Most Florida counties (53 of 67)", "$556,010"],
+        [
+          "Duval, St. Johns, Clay, Nassau, Baker (Jacksonville area)",
+          "$580,750",
+        ],
+        ["Martin, St. Lucie", "$603,750"],
+        ["Okaloosa, Walton (Destin area)", "$661,250"],
+        ["Miami-Dade, Broward, Palm Beach", "$672,750"],
+        ["Collier (Naples)", "$770,500"],
+        ["Monroe (Key West)", "$1,035,000"],
       ],
-      caption: "2026 FHA loan limits by Florida county and property units",
+      caption: "2027 FHA loan limits by Florida county and property units",
     },
     {
       type: "cards",
@@ -246,7 +251,7 @@ const config: ProductPageConfig = {
         [
           "Loan Limits",
           "County-specific (see above)",
-          "Conforming: $832,750 (most FL counties)",
+          "Conforming: $855,400 (most FL counties)",
         ],
         ["Property Standards", "HUD minimum standards", "Standard appraisal"],
         ["Gift Funds", "100% of down payment", "Varies by program"],
@@ -306,7 +311,7 @@ const config: ProductPageConfig = {
         },
         {
           category: "FHA Loan Limits",
-          title: "Florida FHA Loan Limits by County (2026): All 67 Counties",
+          title: "Florida FHA Loan Limits by County (2027): All 67 Counties",
           description:
             "See how much you can borrow with FHA in your county, for 1 to 4 units.",
           href: "/learn/florida-fha-loan-limits",
@@ -335,7 +340,7 @@ const config: ProductPageConfig = {
     {
       question: "What are the FHA loan limits in my Florida county?",
       answer:
-        "FHA loan limits vary by county and are updated annually. For 2026, most Florida counties have a single-family limit of $541,287. Higher-cost counties go up from there — $667,000 in Miami-Dade, Broward, and Palm Beach, and $990,150 in Monroe County. Multi-unit properties have higher limits.",
+        "FHA loan limits vary by county and are updated annually. For 2027, most Florida counties have a single-family limit of $556,010. Higher-cost counties go up from there — $661,250 in Okaloosa and Walton, $672,750 in Miami-Dade, Broward, and Palm Beach, $770,500 in Collier, and $1,035,000 in Monroe County. Multi-unit properties have higher limits.",
     },
     {
       question: "Can I use an FHA loan with Hometown Heroes?",
