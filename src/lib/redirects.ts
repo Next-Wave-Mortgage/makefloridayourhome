@@ -9527,7 +9527,7 @@ const redirects: Redirect[] = [
   {
     source:
       "/florida/blog/what-is-a-barndominium-and-how-can-they-be-financed-in-florida",
-    destination: "/home-loan",
+    destination: "/learn/barndominium-financing-florida",
     permanent: true,
   },
   {

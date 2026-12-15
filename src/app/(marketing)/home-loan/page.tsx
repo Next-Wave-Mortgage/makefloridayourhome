@@ -128,6 +128,7 @@ const loanTypes = [
     articles: [
       { title: "Conventional Mortgages in Florida: Full Guide", href: "/learn/conventional-mortgages-in-florida", image: "/images/learn/conventional-mortgages-in-florida-2026.webp" },
       { title: "Requirements to Buy a House in Florida", href: "/learn/requirements-to-buy-a-house-in-florida", image: "/images/learn/requirements-to-buy-a-house-in-florida-2026.webp" },
+      { title: "Barndominium Loans & Financing in Florida", href: "/learn/barndominium-financing-florida", image: "/images/learn/florida-barndominium-financing-metal-home.webp" },
     ],
   },
   {

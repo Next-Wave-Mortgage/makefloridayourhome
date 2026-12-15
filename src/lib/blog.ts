@@ -23,6 +23,11 @@ export interface BlogPost {
   numberedHeadings?: boolean;
   tags?: string[];
   faqs?: { question: string; answer: string }[];
+  /** Lead words of the FAQ heading, e.g. "Barndominium" -> "Barndominium Questions". */
+  faqHeading?: string;
+  faqDescription?: string;
+  /** Set to "home-purchase" to skip the keyword rules that pick the closing CTA. */
+  leadFunnel?: string;
   /** Main topic for Article `about` schema, e.g. "FHA insured mortgage". */
   about?: string;
   aboutSameAs?: string;
@@ -120,6 +125,9 @@ export function getPostBySlug(slug: string): BlogPost | null {
     numberedHeadings: data.numberedHeadings === true,
     tags: data.tags || [],
     faqs: Array.isArray(data.faqs) ? data.faqs : [],
+    faqHeading: data.faqHeading || undefined,
+    faqDescription: data.faqDescription || undefined,
+    leadFunnel: data.leadFunnel || undefined,
     about: data.about || undefined,
     aboutSameAs: data.aboutSameAs || undefined,
     readTime: estimateReadTime(content),

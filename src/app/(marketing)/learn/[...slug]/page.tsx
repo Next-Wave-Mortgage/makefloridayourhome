@@ -24,6 +24,9 @@ import {
   ResidencyCountdown,
   ResidencyCountdownCompact,
 } from "@/components/sections/ResidencyCountdown";
+import { BarndominiumCalculator } from "@/components/sections/BarndominiumCalculator";
+import { CddFeeCalculator } from "@/components/sections/CddFeeCalculator";
+import { IncomeLimitChecker } from "@/components/sections/IncomeLimitChecker";
 import { VeteranTaxSavingsCalculator } from "@/components/sections/VeteranTaxSavingsCalculator";
 import { getAllSlugs, getPostBySlug } from "@/lib/blog";
 import { organizationId, philPersonId } from "@/lib/entity";
@@ -55,9 +58,18 @@ function getArticleLeadFunnel(
     title: string;
     description: string;
     tags?: string[];
+    leadFunnel?: string;
   },
   slug: string,
 ) {
+  // Articles about several loan types can opt out of the keyword rules below.
+  if (post.leadFunnel === "home-purchase") {
+    return {
+      href: "/home-purchase-eligibility",
+      text: "Check My Eligibility",
+    };
+  }
+
   const titleSlug = `${slug} ${post.title} ${post.description}`.toLowerCase();
   const tags = (post.tags || []).map((tag) => tag.toLowerCase());
   const taggedAs = (value: string) => tags.some((tag) => tag.includes(value));
@@ -587,6 +599,9 @@ export default async function BlogPostPage({
                     }}
                     components={{
                       CheapestPlacesListicle,
+                      BarndominiumCalculator,
+                      CddFeeCalculator,
+                      IncomeLimitChecker,
                       ExpressLaneFeature,
                       ExpressLaneSection,
                       ResidencyCountdown,
@@ -657,14 +672,15 @@ export default async function BlogPostPage({
             <>
               {isHometownHeroesFundingPage
                 ? "Hometown Heroes Funding"
-                : "Florida Housing"}{" "}
+                : (post.faqHeading ?? "Florida Housing")}{" "}
               <span className="text-brand-green">Questions</span>
             </>
           }
           description={
             isHometownHeroesFundingPage
               ? "What to know about available funds, reserving assistance, and planning your home purchase."
-              : "Quick answers about income limits, purchase price caps, loan limits, and which Florida Housing table applies."
+              : (post.faqDescription ??
+                "Quick answers about income limits, purchase price caps, loan limits, and which Florida Housing table applies.")
           }
           bg="white"
         />
