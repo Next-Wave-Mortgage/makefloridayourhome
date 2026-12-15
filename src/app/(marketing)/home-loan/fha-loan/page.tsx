@@ -273,7 +273,7 @@ const config: ProductPageConfig = {
       articles: [
         {
           category: "Florida FHA Loan Requirements",
-          title: "Florida FHA Loan Requirements (2026): Credit, Down & DTI",
+          title: "Florida FHA Loan Requirements (2027): Credit, Down & DTI",
           description:
             "Every requirement in one place: credit scores, down payment, MIP costs, DTI rules, and Florida condo and insurance issues.",
           href: "/learn/fha-loan-eligibility-requirements-florida",

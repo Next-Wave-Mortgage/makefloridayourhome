@@ -14,11 +14,11 @@ const linkClass =
   "font-semibold text-brand-green underline-offset-2 hover:underline";
 
 export const metadata: Metadata = {
-  title: "Reverse Mortgages in Florida (2026): HECM, Purchase & Jumbo",
+  title: "Reverse Mortgages in Florida (2027): HECM, Purchase & Jumbo",
   description:
-    "Florida reverse mortgages for homeowners 62+. See the 2026 HECM limit of $1,249,125, HECM for Purchase, jumbo reverse loans, condo rules, and costs.",
+    "Florida reverse mortgages for homeowners 62+. See the 2027 HECM limit of $1,283,100, HECM for Purchase, jumbo reverse loans, condo rules, and costs.",
   openGraph: {
-    title: "Reverse Mortgages in Florida (2026): HECM, Purchase & Jumbo",
+    title: "Reverse Mortgages in Florida (2027): HECM, Purchase & Jumbo",
     description:
       "Turn Florida home equity into tax-free cash with no monthly mortgage payment — or buy your next Florida home with a reverse mortgage.",
     url: "https://www.makefloridayourhome.com/home-loan/reverse-mortgage",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Reverse Mortgages in Florida (2026): HECM, Purchase & Jumbo",
+    title: "Reverse Mortgages in Florida (2027): HECM, Purchase & Jumbo",
     description:
       "Turn Florida home equity into tax-free cash with no monthly mortgage payment — or buy your next Florida home with a reverse mortgage.",
     images: [ogImage],
@@ -120,8 +120,8 @@ const config: ProductPageConfig = {
         ],
         ["Monthly Mortgage Payment", "None required — you can pay voluntarily"],
         [
-          "2026 Lending Limit",
-          "$1,249,125 maximum home value used in the calculation (HECM, nationwide)",
+          "2027 Lending Limit",
+          "$1,283,100 maximum home value used in the calculation (HECM, nationwide)",
         ],
         [
           "How You Get Paid",
@@ -176,7 +176,8 @@ const config: ProductPageConfig = {
           "Private programs that can lend on higher-value homes, and some accept condos that aren't FHA-approved. Terms vary by lender.",
         ],
       ],
-      caption: "Traditional HECM, HECM for Purchase, and jumbo reverse mortgages compared",
+      caption:
+        "Traditional HECM, HECM for Purchase, and jumbo reverse mortgages compared",
     },
     {
       type: "cards",
@@ -243,14 +244,17 @@ const config: ProductPageConfig = {
       rows: [
         [
           "Upfront mortgage insurance (MIP)",
-          "2% of the home's value, up to the $1,249,125 limit",
+          "2% of the home's value, up to the $1,283,100 limit",
         ],
         ["Annual mortgage insurance", "0.5% of the loan balance per year"],
         [
           "Origination fee",
           "Greater of $2,500 or 2% of the first $200,000 plus 1% above that, capped at $6,000",
         ],
-        ["HUD counseling", "Typically $125–$200, often the only out-of-pocket cost"],
+        [
+          "HUD counseling",
+          "Typically $125–$200, often the only out-of-pocket cost",
+        ],
         [
           "Third-party costs",
           "Appraisal, title insurance, recording, and Florida taxes, similar to other mortgages",
@@ -326,8 +330,8 @@ const config: ProductPageConfig = {
       type: "steps",
       heading: (
         <>
-          How to Get a <span className="text-brand-green">Reverse Mortgage</span>{" "}
-          in Florida
+          How to Get a{" "}
+          <span className="text-brand-green">Reverse Mortgage</span> in Florida
         </>
       ),
       howTo: {
@@ -372,7 +376,8 @@ const config: ProductPageConfig = {
           description:
             "Every fee explained, and which ones are paid from the loan.",
           href: "/learn/reverse-mortgage-closing-costs-florida",
-          image: "/images/learn/reverse-mortgage-closing-costs-florida-2026.webp",
+          image:
+            "/images/learn/reverse-mortgage-closing-costs-florida-2026.webp",
           readTime: "Guide",
         },
         {
@@ -381,7 +386,8 @@ const config: ProductPageConfig = {
           description:
             "How a reverse mortgage can protect the home and the family wealth.",
           href: "/books/reverse-mortgage-inheritance-strategy",
-          image: "/images/book/reverse-mortgage-inheritance-strategy-cover.webp",
+          image:
+            "/images/book/reverse-mortgage-inheritance-strategy-cover.webp",
           readTime: "Free book",
         },
         {
@@ -390,7 +396,8 @@ const config: ProductPageConfig = {
           description:
             "Homestead and senior exemptions you keep with a reverse mortgage.",
           href: "/learn/florida-property-tax-exemptions-for-seniors",
-          image: "/images/learn/florida-property-tax-exemptions-for-seniors-2026.webp",
+          image:
+            "/images/learn/florida-property-tax-exemptions-for-seniors-2026.webp",
           readTime: "Guide",
         },
         {
@@ -399,7 +406,8 @@ const config: ProductPageConfig = {
           description:
             "Assistance programs for older Florida buyers and homeowners.",
           href: "/learn/florida-senior-homebuyer-grants-programs",
-          image: "/images/learn/florida-senior-homebuyer-grants-programs-2026.webp",
+          image:
+            "/images/learn/florida-senior-homebuyer-grants-programs-2026.webp",
           readTime: "Guide",
         },
       ],
@@ -412,9 +420,9 @@ const config: ProductPageConfig = {
         "For a HECM, the youngest borrower must be at least 62, the home must be your primary residence, and you need substantial equity. You'll complete HUD-approved counseling, and the lender reviews your income and credit to confirm you can keep up with property taxes, insurance, and HOA dues.",
     },
     {
-      question: "What is the 2026 reverse mortgage limit?",
+      question: "What is the 2027 reverse mortgage limit?",
       answer:
-        "The HECM maximum claim amount for 2026 is $1,249,125 nationwide. Your home can be worth more, but the HECM calculation stops at that value. For higher-value homes, a jumbo (proprietary) reverse mortgage may provide more money.",
+        "The HECM maximum claim amount for 2027 is $1,283,100 nationwide, up from $1,249,125 in 2026. It applies to FHA case numbers assigned on or after January 1, 2027. Your home can be worth more, but the HECM calculation stops at that value. For higher-value homes, a jumbo (proprietary) reverse mortgage may provide more money.",
     },
     {
       question: "Can I buy a home in Florida with a reverse mortgage?",

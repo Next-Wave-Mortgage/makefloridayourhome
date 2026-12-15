@@ -155,13 +155,14 @@ const config: ProductPageConfig = {
           The funding fee is a one-time charge that keeps the VA program
           running. It depends on your down payment and whether you&apos;ve used
           your VA benefit before. These rates have been in effect since April 7,
-          2023. Congress is considering a bill that would raise the streamline
-          refinance and assumption fees; see{" "}
+          2023. A House-passed bill would have raised the streamline refinance
+          and assumption fees, but the Senate removed those increases in
+          December 2026; see{" "}
           <Link
             href="/learn/va-funding-fee-increase-florida"
             className={linkClass}
           >
-            the proposed VA funding fee increase
+            where the VA funding fee bill stands
           </Link>
           .
         </>
