@@ -34,6 +34,13 @@ export default function CalculatorsPage() {
       label: "Investors",
     },
     {
+      title: "Florida Condo Lookup",
+      description:
+        "Search a condo building to see its FHA status, whether a reserve study is on file, and which loans can work there.",
+      href: "/fha-approved-condos-florida",
+      label: "Condo Buyers",
+    },
+    {
       title: "Florida VA Disability Tax Savings Calculator",
       description:
         "Estimate what Florida's disabled veteran property tax exemptions are worth on a home, by rating and county.",
@@ -82,7 +89,7 @@ export default function CalculatorsPage() {
                 {calculator.description}
               </p>
               <span className="mt-6 inline-flex text-[14px] font-bold text-brand-green transition-transform group-hover:translate-x-1">
-                Open calculator
+                Open tool
               </span>
             </Link>
           ))}

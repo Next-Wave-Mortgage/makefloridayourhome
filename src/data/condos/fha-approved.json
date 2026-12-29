@@ -1,0 +1,583 @@
+{
+  "asOf": "2026-12-29",
+  "total": 8919,
+  "reserveStudies": 4519,
+  "approved": [
+    {
+      "name": "101 Eola Condominiums",
+      "street": "S Eola Drive",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32801",
+      "expires": "2028-12-19"
+    },
+    {
+      "name": "1842-1844 NW 33rd St",
+      "street": "1842 NW 33rd St",
+      "city": "Miami",
+      "county": "Miami-Dade",
+      "zip": "33142",
+      "expires": "2029-04-29"
+    },
+    {
+      "name": "500 Brickell West",
+      "street": "55 SE 6th St",
+      "city": "Miami",
+      "county": "Miami-Dade",
+      "zip": "33131",
+      "expires": "2028-03-31"
+    },
+    {
+      "name": "Arboretum",
+      "street": "Arboretum Circle",
+      "city": "Naples",
+      "county": "Collier",
+      "zip": "34112",
+      "expires": "2027-03-25"
+    },
+    {
+      "name": "Ashley Park at Harmony Condo",
+      "street": "7116 Forty Banks Rd",
+      "city": "Harmony",
+      "county": "Osceola",
+      "zip": "34773",
+      "expires": "2027-12-23"
+    },
+    {
+      "name": "Bahama Village",
+      "street": "520 Southard St",
+      "city": "Key West",
+      "county": "Monroe",
+      "zip": "33040",
+      "expires": "2029-03-16"
+    },
+    {
+      "name": "Bellamy Forge",
+      "street": "NW 41 Place",
+      "city": "Gainesville",
+      "county": "Alachua",
+      "zip": "32606",
+      "expires": "2027-08-26"
+    },
+    {
+      "name": "Bonaire at Woodmont #1",
+      "street": "7124 N Nob Hill Rd",
+      "city": "Tamarac",
+      "county": "Broward",
+      "zip": "33321",
+      "expires": "2028-12-03"
+    },
+    {
+      "name": "Box Factory Lofts",
+      "street": "East 2nd Avenue",
+      "city": "Tampa",
+      "county": "Hillsborough",
+      "zip": "33605",
+      "expires": "2027-10-24"
+    },
+    {
+      "name": "Breezewood No 1",
+      "street": "11048 SW 231 Ln",
+      "city": "Miami",
+      "county": "Miami-Dade",
+      "zip": "33170",
+      "expires": "2029-09-18"
+    },
+    {
+      "name": "Brick City Lofts South",
+      "street": "419 SE 1st Ave",
+      "city": "Ocala",
+      "county": "Marion",
+      "zip": "34471",
+      "expires": "2028-12-18"
+    },
+    {
+      "name": "Brookwood Condominium",
+      "street": "2014 Midyette Rd",
+      "city": "Tallahassee",
+      "county": "Leon",
+      "zip": "32301",
+      "expires": "2029-02-09"
+    },
+    {
+      "name": "Carrollwood Gables Condominium",
+      "street": "12189 Armenia Gables Cir",
+      "city": "Tampa",
+      "county": "Hillsborough",
+      "zip": "33612",
+      "expires": "2028-06-16"
+    },
+    {
+      "name": "Casa Di Fiori",
+      "street": "119 Winding Pines Circle",
+      "city": "Cape Coral",
+      "county": "Lee",
+      "zip": "33909",
+      "expires": "2027-09-26"
+    },
+    {
+      "name": "Cosmopolitan Res of South Bch",
+      "street": "110 Washington Ave",
+      "city": "Miami Beach",
+      "county": "Miami-Dade",
+      "zip": "33139",
+      "expires": "2029-06-02"
+    },
+    {
+      "name": "Deerwood Place II",
+      "street": "4480 Deerwood Lake Pkw",
+      "city": "Jacksonville",
+      "county": "Duval",
+      "zip": "32216",
+      "expires": "2028-03-10"
+    },
+    {
+      "name": "Dolphin Village Beacon 21",
+      "street": "1421 NE 14th Ct",
+      "city": "Jensen Beach",
+      "county": "Martin",
+      "zip": "34957",
+      "expires": "2029-10-08"
+    },
+    {
+      "name": "Fiji Condominium Nr 3",
+      "street": "205 SE 29th Ter",
+      "city": "Homestead",
+      "county": "Miami-Dade",
+      "zip": "33033",
+      "expires": "2029-03-06"
+    },
+    {
+      "name": "Forest Creek Condominiu",
+      "street": "Forest Lake Circle",
+      "city": "Jacksonville",
+      "county": "Duval",
+      "zip": "32246",
+      "expires": "2029-12-14"
+    },
+    {
+      "name": "Gatherings at Lake Nona V",
+      "street": "7521 Laureate Blvd",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32827",
+      "expires": "2027-06-25"
+    },
+    {
+      "name": "Gatherings of Lake Nona VI",
+      "street": "7557 Laureate Blvd",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32827",
+      "expires": "2028-05-12"
+    },
+    {
+      "name": "Gatherings of Lake Nona VII",
+      "street": "7545 Laureate Blvd",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32827",
+      "expires": "2028-07-22"
+    },
+    {
+      "name": "Georgetown at Celebration",
+      "street": "Grand Magnolia Avenue",
+      "city": "Celebration",
+      "county": "Osceola",
+      "zip": "34747",
+      "expires": "2029-04-14"
+    },
+    {
+      "name": "Gramercy Place",
+      "street": "Gramercy Place",
+      "city": "Tallahassee",
+      "county": "Leon",
+      "zip": "32308",
+      "expires": "2028-03-12"
+    },
+    {
+      "name": "Greensward Village One Condo",
+      "street": "745 Greensward Ct",
+      "city": "Delray Beach",
+      "county": "Palm Beach",
+      "zip": "33445",
+      "expires": "2029-06-09"
+    },
+    {
+      "name": "Hallmark of Hollywood",
+      "street": "3800 S Ocean Dr",
+      "city": "Hollywood",
+      "county": "Broward",
+      "zip": "33019",
+      "expires": "2029-07-01"
+    },
+    {
+      "name": "Hammock Grove Condominium",
+      "street": "12301 Kernan Forest Blvd",
+      "city": "Jacksonville",
+      "county": "Duval",
+      "zip": "32225",
+      "expires": "2029-10-30"
+    },
+    {
+      "name": "Herons Landing",
+      "street": "13800 Herons Landing Way",
+      "city": "Jacksonville",
+      "county": "Duval",
+      "zip": "32224",
+      "expires": "2029-10-07"
+    },
+    {
+      "name": "Jemecy Oak Villas",
+      "street": "910 Big Tree Rd",
+      "city": "South Daytona",
+      "county": "Volusia",
+      "zip": "32119",
+      "expires": "2027-05-21"
+    },
+    {
+      "name": "La Costa Brava",
+      "street": "E Michigan Street",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32806",
+      "expires": "2029-04-23"
+    },
+    {
+      "name": "Lake Olympic Townhouse",
+      "street": "715 Olympic Cir",
+      "city": "Ocoee",
+      "county": "Orange",
+      "zip": "34761",
+      "expires": "2028-07-18"
+    },
+    {
+      "name": "Mandarin Glen",
+      "street": "3800 W. Chapman Avenue",
+      "city": "Jacksonville",
+      "county": "Duval",
+      "zip": "32223",
+      "expires": "2027-06-07"
+    },
+    {
+      "name": "Manors of Bryn Mawr",
+      "street": "Lake Margaret Dr",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32812",
+      "expires": "2027-07-02"
+    },
+    {
+      "name": "Ocean Grove of Ponte Vedra",
+      "street": "Arbor Club Drive",
+      "city": "Ponte Vedra Beach",
+      "county": "St. Johns",
+      "zip": "32082",
+      "expires": "2027-06-17"
+    },
+    {
+      "name": "Ormond Heritage",
+      "street": "John Anderson Drive",
+      "city": "Ormond Beach",
+      "county": "Volusia",
+      "zip": "32176",
+      "expires": "2027-08-20"
+    },
+    {
+      "name": "Osprey Branch",
+      "street": "9420 Osprey Branch Trail",
+      "city": "Jacksonville",
+      "county": "Duval",
+      "zip": "32257",
+      "expires": "2027-10-21"
+    },
+    {
+      "name": "Pheasant Run at Rosemont",
+      "street": "4649 Ring Neck Rd",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32808",
+      "expires": "2027-11-05"
+    },
+    {
+      "name": "Pinewood",
+      "street": "35 Beech St",
+      "city": "Homosassa",
+      "county": "Citrus",
+      "zip": "34446",
+      "expires": "2027-01-12"
+    },
+    {
+      "name": "Promenade",
+      "street": "6312/6336 Buford St",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32835",
+      "expires": "2029-11-24"
+    },
+    {
+      "name": "Regency Plaza",
+      "street": "1415 Ocean Shore Blvd",
+      "city": "Ormond Beach",
+      "county": "Volusia",
+      "zip": "32176",
+      "expires": "2028-08-20"
+    },
+    {
+      "name": "Rock Pointe Condominium",
+      "street": "3617 S Banana River Blvd",
+      "city": "Cocoa Beach",
+      "county": "Brevard",
+      "zip": "32931",
+      "expires": "2029-06-26"
+    },
+    {
+      "name": "Safe Harbour Village",
+      "street": "8253 Navarre Pkwy",
+      "city": "Navarre",
+      "county": "Santa Rosa",
+      "zip": "32566",
+      "expires": "2028-07-08"
+    },
+    {
+      "name": "Sandlewood Creek",
+      "street": "413 Sandlewood Cv",
+      "city": "Winter Park",
+      "county": "Orange",
+      "zip": "32789",
+      "expires": "2028-02-21"
+    },
+    {
+      "name": "Schooner Cove",
+      "street": "7001 Interbay Blvd",
+      "city": "Tampa",
+      "county": "Hillsborough",
+      "zip": "33616",
+      "expires": "2027-01-17"
+    },
+    {
+      "name": "Shadow Brook Mobile Home Sub",
+      "street": "3820 63rd. St. E",
+      "city": "Palmetto",
+      "county": "Manatee",
+      "zip": "34221",
+      "expires": "2029-02-18"
+    },
+    {
+      "name": "Solaire at the Plaza Condo",
+      "street": "155 S Court Avenue",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32801",
+      "expires": "2027-07-02"
+    },
+    {
+      "name": "Solstice Condominium",
+      "street": "12480 SW 248th St",
+      "city": "Homestead",
+      "county": "Miami-Dade",
+      "zip": "33032",
+      "expires": "2029-03-19"
+    },
+    {
+      "name": "Solstice Condominium No 2",
+      "street": "12460 SW 248th St",
+      "city": "Homestead",
+      "county": "Miami-Dade",
+      "zip": "33032",
+      "expires": "2029-06-17"
+    },
+    {
+      "name": "Southloch",
+      "street": "686 Gladstone Way",
+      "city": "Mount Dora",
+      "county": "Orange",
+      "zip": "32757",
+      "expires": "2029-07-16"
+    },
+    {
+      "name": "Summergate",
+      "street": "Cypress Woods Drive",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32811",
+      "expires": "2027-11-15"
+    },
+    {
+      "name": "Sunset Harbor Condominium",
+      "street": "3873 S Banana River Blvd",
+      "city": "Cocoa Beach",
+      "county": "Brevard",
+      "zip": "32931",
+      "expires": "2027-12-04"
+    },
+    {
+      "name": "The Breakers",
+      "street": "2051 Atlantic St",
+      "city": "Melbourne Beach",
+      "county": "Brevard",
+      "zip": "32951",
+      "expires": "2029-10-28"
+    },
+    {
+      "name": "The Coach Homes at Mariner's",
+      "street": "2355 Coach House Blvd",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32812",
+      "expires": "2028-03-28"
+    },
+    {
+      "name": "The Courtyards at Mayport I",
+      "street": "North Courageous Court",
+      "city": "Jacksonville",
+      "county": "Duval",
+      "zip": "32233",
+      "expires": "2027-03-28"
+    },
+    {
+      "name": "The Dunes of Indialantic",
+      "street": "1415 N Highway A1A",
+      "city": "Indialantic",
+      "county": "Brevard",
+      "zip": "32903",
+      "expires": "2029-07-27"
+    },
+    {
+      "name": "The Fountains of Palm Beach",
+      "street": "4539 Luxemburg Ct; 4615 Fountains Dr",
+      "city": "Lake Worth",
+      "county": "Palm Beach",
+      "zip": "33467",
+      "expires": "2028-04-25"
+    },
+    {
+      "name": "The Hammock at Palm Harbor",
+      "street": "200 Cedar Cv",
+      "city": "Palm Coast",
+      "county": "Flagler",
+      "zip": "32137",
+      "expires": "2027-10-15"
+    },
+    {
+      "name": "The Lofts at Sebastian Cove",
+      "street": "Golden Lake Loop",
+      "city": "St. Augustine",
+      "county": "St. Johns",
+      "zip": "32084",
+      "expires": "2027-08-13"
+    },
+    {
+      "name": "The Master's Condominium",
+      "street": "Minutemen Cswy/2 County Club",
+      "city": "Cocoa Beach",
+      "county": "Brevard",
+      "zip": "32931",
+      "expires": "2029-04-14"
+    },
+    {
+      "name": "The Seasons at Kensington",
+      "street": "Kensington Lakes Drive",
+      "city": "Jacksonville",
+      "county": "Duval",
+      "zip": "32246",
+      "expires": "2029-06-09"
+    },
+    {
+      "name": "The Villages of Seaport",
+      "street": "616 Beach Park Ln",
+      "city": "Cape Canaveral",
+      "county": "Brevard",
+      "zip": "32920",
+      "expires": "2027-01-17"
+    },
+    {
+      "name": "Tower Residences Condo of Coconut Grove",
+      "street": "3400 SW 27th Ave",
+      "city": "Coconut Grove",
+      "county": "Miami-Dade",
+      "zip": "33133",
+      "expires": "2029-04-29"
+    },
+    {
+      "name": "Tuscany Place",
+      "street": "600 Northern Way",
+      "city": "Winter Springs",
+      "county": "Seminole",
+      "zip": "32708",
+      "expires": "2027-04-04"
+    },
+    {
+      "name": "Twin Lakes Country Homes",
+      "street": "Twin Lakes Drive",
+      "city": "Melbourne",
+      "county": "Brevard",
+      "zip": "32934",
+      "expires": "2028-07-15"
+    },
+    {
+      "name": "Ultra Vista",
+      "street": "544 Finchley Rd",
+      "city": "Maitland",
+      "county": "Seminole",
+      "zip": "32751",
+      "expires": "2029-06-30"
+    },
+    {
+      "name": "Veranda I at Cedar Hammock",
+      "street": "8640 Cedar Hammock Cir",
+      "city": "Naples",
+      "county": "Collier",
+      "zip": "34112",
+      "expires": "2028-01-31"
+    },
+    {
+      "name": "Victoria Pines",
+      "street": "Victoria Pines Dr; 3439 Victoria Pines Dr",
+      "city": "Orlando",
+      "county": "Orange",
+      "zip": "32829",
+      "expires": "2027-12-04"
+    },
+    {
+      "name": "Vista Cove",
+      "street": "Hayley Point Road",
+      "city": "St. Augustine",
+      "county": "St. Johns",
+      "zip": "32084",
+      "expires": "2027-12-13"
+    },
+    {
+      "name": "Vivant Condominium #3",
+      "street": "15573 SW 280th St",
+      "city": "Homestead",
+      "county": "Miami-Dade",
+      "zip": "33032",
+      "expires": "2029-08-11"
+    },
+    {
+      "name": "Vivant Condominium No. 1",
+      "street": "15601 SW 280th Street",
+      "city": "Homestead",
+      "county": "Miami-Dade",
+      "zip": "33032",
+      "expires": "2028-12-16"
+    },
+    {
+      "name": "Vivant Condominium No. 2",
+      "street": "15615 SW 280th St",
+      "city": "Homestead",
+      "county": "Miami-Dade",
+      "zip": "33032",
+      "expires": "2029-04-09"
+    },
+    {
+      "name": "Weldon Condominium H",
+      "street": "9525 Weldon Cir",
+      "city": "Tamarac",
+      "county": "Broward",
+      "zip": "33321",
+      "expires": "2028-06-23"
+    }
+  ]
+}

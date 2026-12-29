@@ -223,7 +223,11 @@ const config: ProductPageConfig = {
         [
           "How do I check?",
           <>
-            Search HUD&apos;s{" "}
+            Look up your building with our{" "}
+            <Link href="/fha-approved-condos-florida" className={linkClass}>
+              Florida condo lookup
+            </Link>
+            , or search HUD&apos;s{" "}
             <a
               href="https://entp.hud.gov/idapp/html/condlook.cfm"
               target="_blank"

@@ -592,3 +592,21 @@ test("mortgage rates page renders benchmark source and disclosure", async ({
   await expect(page.getByText("offer of credit").first()).toBeVisible();
   await expect(page.getByText("December 24, 2025")).toHaveCount(0);
 });
+
+test("condo lookup finds a building and explains its FHA status", async ({
+  page,
+}) => {
+  await page.goto("/fha-approved-condos-florida");
+  await page
+    .getByLabel("Which building are you looking at?")
+    .fill("gatherings nona");
+  await page
+    .getByRole("button", { name: /Gatherings at Lake Nona V / })
+    .click();
+  await expect(
+    page.getByText("You can use an FHA loan in this building."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Check Your FHA Eligibility" }),
+  ).toHaveAttribute("href", "/check-fha-loan-eligibility");
+});

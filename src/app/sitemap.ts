@@ -82,6 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/fha-approved-condos-florida`,
+      lastModified: new Date("2026-12-29"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/florida-down-payment-assistance-calculator`,
       changeFrequency: "weekly",
       priority: 0.9,

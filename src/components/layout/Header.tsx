@@ -196,6 +196,12 @@ const calculatorColumns: NavGroup[][] = [
           icon: "building",
         },
         {
+          href: "/fha-approved-condos-florida",
+          label: "Florida Condo Lookup",
+          blurb: "Check a building's FHA status before you make an offer",
+          icon: "building",
+        },
+        {
           href: "/learn/florida-va-disability-property-tax-exemptions#what-is-your-exemption-worth",
           label: "VA Disability Tax Savings",
           blurb: "Estimate your Florida property tax exemption by rating",
