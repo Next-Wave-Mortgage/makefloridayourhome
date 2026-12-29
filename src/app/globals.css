@@ -501,6 +501,115 @@ button:hover .book-3d {
   color: #006948 !important;
 }
 
+/* Comparison table split into tap-to-open regions (grants guide). */
+.prose-mfyh .program-groups {
+  margin: 1.5em 0 2em;
+  border: 1px solid #dcdfdd;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.prose-mfyh .program-groups details + details {
+  border-top: 1px solid #dcdfdd;
+}
+.prose-mfyh .program-groups summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s;
+}
+.prose-mfyh .program-groups summary::-webkit-details-marker {
+  display: none;
+}
+.prose-mfyh .program-groups summary:hover,
+.prose-mfyh .program-groups details[open] > summary {
+  background: #f2faf6;
+}
+.prose-mfyh .program-groups summary:focus-visible {
+  outline: 2px solid #006948;
+  outline-offset: -2px;
+}
+.prose-mfyh .program-groups .pg-name {
+  flex: 1;
+  min-width: 0;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.prose-mfyh .program-groups .pg-name small {
+  display: block;
+  color: rgba(51, 51, 51, 0.7);
+  font-size: 13px;
+  font-weight: 400;
+}
+.prose-mfyh .program-groups .pg-count {
+  color: #006948;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+.prose-mfyh .program-groups summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4px 4px 0;
+  border-right: 2px solid #006948;
+  border-bottom: 2px solid #006948;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.prose-mfyh .program-groups details[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.prose-mfyh .program-groups .table-frame {
+  margin: 0;
+}
+.prose-mfyh .program-groups .table-wrap {
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+
+.prose-mfyh .program-groups .pg-open::before {
+  content: "· ";
+}
+@media (max-width: 767px) {
+  .prose-mfyh .program-groups summary {
+    padding: 11px 14px;
+  }
+  .prose-mfyh .program-groups .pg-count {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .prose-mfyh .program-groups .pg-open {
+    display: block;
+  }
+  .prose-mfyh .program-groups .pg-open::before {
+    content: none;
+  }
+  /* Drop the Type column so the table fits a phone without side scrolling. */
+  .prose-mfyh .program-groups table:has(th:nth-child(4)) {
+    min-width: 0;
+  }
+  .prose-mfyh
+    .program-groups
+    table:has(th:nth-child(4))
+    :is(th, td):first-child {
+    min-width: 0;
+  }
+  .prose-mfyh .program-groups table :is(th, td):nth-child(3) {
+    display: none;
+  }
+  .prose-mfyh .program-groups table :is(th, td) {
+    padding: 10px;
+  }
+}
+
 /* FAQ accordion within prose */
 .prose-mfyh .faq-section h3 {
   padding: 0;
