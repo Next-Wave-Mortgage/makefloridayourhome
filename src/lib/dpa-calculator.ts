@@ -249,15 +249,14 @@ function hasExactCountyMatch(
 
   return (
     program.geography.counties.length === 1 ||
-    textIncludes(program.name, county) ||
-    textIncludes(program.geography.display, county)
+    textIncludes(program.name, county)
   );
 }
 
-function isStatewideHighConfidence(program: DpaCalculatorProgramSummary) {
+function isStatewideConfident(program: DpaCalculatorProgramSummary) {
   return (
     program.geography.scope === "statewide" &&
-    program.calculator.confidence === "high"
+    program.calculator.confidence !== "low"
   );
 }
 
@@ -307,16 +306,20 @@ export function getFeaturedDpaMatch(
   if (matches.length === 0) return undefined;
   if (!input?.county) return matches[0];
 
-  const candidateMatches = preferNonManual(matches);
+  // Never lead with a class or counseling service when real assistance exists.
+  const funded = matches.filter(
+    (match) => match.program.repaymentType !== "counseling",
+  );
+  const candidateMatches = preferNonManual(
+    funded.length > 0 ? funded : matches,
+  );
 
   return (
     candidateMatches.find((match) => hasExactCityMatch(match.program, input)) ??
     candidateMatches.find((match) =>
       hasExactCountyMatch(match.program, input.county),
     ) ??
-    candidateMatches.find((match) =>
-      isStatewideHighConfidence(match.program),
-    ) ??
+    candidateMatches.find((match) => isStatewideConfident(match.program)) ??
     candidateMatches.find((match) =>
       isRegionalMatch(match.program, input.county),
     ) ??

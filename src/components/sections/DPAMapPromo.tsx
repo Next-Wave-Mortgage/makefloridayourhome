@@ -62,7 +62,7 @@ export function DPAMapPromo() {
               Interactive Tool
             </p>
             <h2 className="mt-3 text-[28px] font-bold leading-tight text-dark-green sm:text-[36px] lg:text-[42px]">
-              <span className="text-brand-green">105 Programs.</span> 67
+              <span className="text-brand-green">96 Programs.</span> 67
               Counties.
               <br className="hidden sm:block" /> One Map.
             </h2>
@@ -213,7 +213,7 @@ export function DPAMapPromo() {
                       Florida DPA Interactive Map
                     </p>
                     <p className="mt-0.5 text-[13px] text-dark-green/50">
-                      105 programs across 67 counties
+                      96 programs across 67 counties
                     </p>
                   </div>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-green/10 text-brand-green transition-all duration-300 group-hover:bg-brand-green group-hover:text-white">

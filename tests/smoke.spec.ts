@@ -157,8 +157,8 @@ test("homepage loads and has an H1", async ({ page }) => {
   await expect(h1).toBeVisible();
 });
 
-test("DPA database contains 105 uniquely identified programs", () => {
-  expect(FLORIDA_DPA_PROGRAMS).toHaveLength(105);
+test("DPA database contains 96 uniquely identified programs", () => {
+  expect(FLORIDA_DPA_PROGRAMS).toHaveLength(96);
 
   const ids = FLORIDA_DPA_PROGRAMS.map((program) => program.id);
   expect(new Set(ids).size).toBe(ids.length);
@@ -239,7 +239,7 @@ test("DPA database counties match the known Florida county list", () => {
 });
 
 test("legacy DPA exports preserve county lookup behavior", () => {
-  expect(LEGACY_DPA_PROGRAMS).toHaveLength(105);
+  expect(LEGACY_DPA_PROGRAMS).toHaveLength(96);
 
   const canonicalBroward = getProgramsForCounty("Broward").map(
     (program) => program.id,
@@ -300,9 +300,9 @@ test("DPA featured match prioritizes local and statewide trust signals", () => {
     "lee-county-firstplus",
   );
   expect(browardFeatured?.program.id).not.toBe("lee-county-firstplus");
-  expect(
-    `${browardFeatured?.program.name} ${browardFeatured?.program.geography.display}`,
-  ).toContain("Broward");
+  // Broward's own program is paused, so an open statewide option leads.
+  expect(browardFeatured?.program.geography.scope).toBe("statewide");
+  expect(browardFeatured?.program.availability.status).toBe("available");
 
   const statewide = makeDpaMatch({
     id: "statewide-high-confidence",
@@ -376,8 +376,11 @@ test("DPA calculator matcher uses occupation and military signals", () => {
     DPA_CALCULATOR_PROGRAMS,
   );
 
-  expect(militaryMatches.map((match) => match.program.id)).toContain(
-    "salute-our-soldiers",
+  const militaryHometownHeroes = militaryMatches.find(
+    (match) => match.program.id === "florida-hometown-heroes",
+  );
+  expect(militaryHometownHeroes?.whyMatched.join(" ")).toMatch(
+    /occupation|military/i,
   );
 });
 

@@ -71,7 +71,7 @@ const faqItems = [
   {
     question: "What is the best Florida down payment assistance calculator?",
     answer:
-      "A useful Florida down payment assistance calculator should check more than a purchase price or county. This calculator uses a maintained database of 105 Florida DPA programs and considers geography, buyer status, income, purchase price, credit score, loan type, program confidence, and manual-review flags.",
+      "A useful Florida down payment assistance calculator should check more than a purchase price or county. This calculator uses a maintained database of 96 Florida DPA programs and considers geography, buyer status, income, purchase price, credit score, loan type, program confidence, and manual-review flags.",
   },
   {
     question:
@@ -155,8 +155,14 @@ export default function FloridaDpaCalculatorPage() {
   return (
     <>
       <JsonLd id="florida-dpa-calculator-faq-schema" data={faqSchema} />
-      <JsonLd id="florida-dpa-calculator-breadcrumb-schema" data={breadcrumbSchema} />
-      <JsonLd id="florida-dpa-calculator-web-application-schema" data={calculatorSchema} />
+      <JsonLd
+        id="florida-dpa-calculator-breadcrumb-schema"
+        data={breadcrumbSchema}
+      />
+      <JsonLd
+        id="florida-dpa-calculator-web-application-schema"
+        data={calculatorSchema}
+      />
 
       <ToolHero
         title="Florida Down Payment Assistance Calculator"

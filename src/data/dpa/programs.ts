@@ -1,3 +1,8 @@
+import {
+  GUIDE_UPDATES,
+  GUIDE_VERIFIED_DATE,
+  type DpaGuideUpdate,
+} from "./guide-updates";
 import type {
   DpaAssistanceAmount,
   DpaAvailability,
@@ -16,7 +21,8 @@ import type {
 } from "./types";
 
 // Florida Down Payment Assistance Programs
-// Extracted from the 105 Florida First-Time Home Buyer Grants & Programs guide.
+// Matches the Florida First-Time Home Buyer Grants & Programs guide. Current
+// amounts and statuses live in guide-updates.ts.
 
 interface DpaProgramSeed {
   id: string;
@@ -141,30 +147,6 @@ const DPA_PROGRAM_SEEDS: DpaProgramSeed[] = [
     eligibilityUrl: "/check-dpa-eligibility",
     programUrl: "https://www.floridahomeownershiploanprogram.com/",
   },
-  {
-    id: "florida-hfa-preferred-plus",
-    name: "Florida HFA Preferred Plus Conventional Program",
-    counties: ["Statewide"],
-    amount: "3-5% of loan amount",
-    type: "Second mortgage",
-    region: "Statewide",
-    description:
-      "3%, 4%, or 5% of the loan amount as a repayable second mortgage with interest for conventional loan buyers.",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl: "https://www.hfapreferredplusflorida.com/",
-  },
-  {
-    id: "salute-our-soldiers",
-    name: "Salute Our Soldiers Military Loan Program",
-    counties: ["Statewide"],
-    amount: "Up to $35,000",
-    type: "Fixed-rate + DPA",
-    region: "Statewide",
-    description:
-      "Special fixed-rate first mortgage with down payment and closing cost assistance for active-duty service members, veterans, and certain surviving spouses.",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl: "https://www.saluteoursoldiersflorida.com/",
-  },
 
   // ─── South Florida ────────────────────────────────────────────────────
   {
@@ -216,18 +198,7 @@ const DPA_PROGRAM_SEEDS: DpaProgramSeed[] = [
     programUrl:
       "https://www.browardcountyhomebuyerpurchaseassistanceprogram.com/",
   },
-  {
-    id: "broward-county-cdbg",
-    name: "Broward County CDBG Purchase Assistance Program",
-    counties: ["Broward"],
-    amount: "Up to $40,000",
-    type: "Deferred (0%)",
-    region: "South Florida",
-    description:
-      "Extra down payment and closing-cost help funded with federal CDBG dollars, usually layered on top of Broward's main purchase-assistance options for very low- and low-income buyers.",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl: "https://www.browardfirsttimehomebuyerprogram.com/",
-  },
+
   {
     id: "fort-lauderdale-pa",
     name: "City of Fort Lauderdale Purchase Assistance Program",
@@ -674,18 +645,7 @@ const DPA_PROGRAM_SEEDS: DpaProgramSeed[] = [
     eligibilityUrl: "/check-dpa-eligibility",
     programUrl: "https://www.marioncountyfirsttimehomebuyerprogram.com/",
   },
-  {
-    id: "marion-county-pa",
-    name: "Marion County Homebuyer Purchase Assistance",
-    counties: ["Marion"],
-    amount: "Up to $15,000",
-    type: "Deferred (0%)",
-    region: "North Central Florida",
-    description:
-      "Zero-interest second mortgage that covers part of your down payment and closing costs when buying in Marion County (outside Ocala city limits).",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl: "https://www.marioncountyfirsttimehomebuyerprogram.com/",
-  },
+
   {
     id: "gainesville-dpa",
     name: "City of Gainesville Down Payment Assistance Program",
@@ -974,19 +934,7 @@ const DPA_PROGRAM_SEEDS: DpaProgramSeed[] = [
   },
 
   // ─── NEW: Statewide Programs ────────────────────────────────────────
-  {
-    id: "florida-hfa-preferred-grant",
-    name: "Florida HFA Preferred Grant (TBA) Program",
-    counties: ["Statewide"],
-    amount: "3-5% of loan amount",
-    type: "Forgivable (0%, 5 yr)",
-    region: "Statewide",
-    description:
-      "3%, 4%, or 5% of the loan amount as a forgivable 0% interest second mortgage, forgiven at 20% per year over 5 years. Paired with a Fannie Mae HFA Preferred conventional first mortgage.",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl:
-      "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/",
-  },
+
   {
     id: "florida-hfa-advantage-plus",
     name: "Florida HFA Advantage Plus Program",
@@ -1114,18 +1062,7 @@ const DPA_PROGRAM_SEEDS: DpaProgramSeed[] = [
     eligibilityUrl: "/check-dpa-eligibility",
     programUrl: "https://www.margatefl.com/627/Homebuyer-Purchase-Assistance",
   },
-  {
-    id: "west-palm-beach-fthb",
-    name: "City of West Palm Beach First-Time Homebuyers Program",
-    counties: ["Palm Beach"],
-    amount: "Up to $100,000",
-    type: "Deferred (0%, 30 yr)",
-    region: "South Florida",
-    description:
-      "Zero-interest deferred loan up to $100,000 forgiven after 30 years for low-to-moderate income first-time buyers purchasing within West Palm Beach city limits.",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl: null,
-  },
+
   {
     id: "boynton-beach-ship",
     name: "City of Boynton Beach SHIP Purchase Assistance Program",
@@ -1162,18 +1099,7 @@ const DPA_PROGRAM_SEEDS: DpaProgramSeed[] = [
     eligibilityUrl: "/check-dpa-eligibility",
     programUrl: "https://www.myboca.us/396/SHIP-Purchase-Assistance-Programs",
   },
-  {
-    id: "jupiter-dpa",
-    name: "Town of Jupiter Down Payment Assistance Program",
-    counties: ["Palm Beach"],
-    amount: "Up to $10,000",
-    type: "Grant (HUD)",
-    region: "South Florida",
-    description:
-      "HUD-funded grant for closing cost and down payment assistance for low-to-moderate income homebuyers purchasing in the Town of Jupiter.",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl: "https://www.jupiter.fl.us/515/Help-Assistance-Programs",
-  },
+
   {
     id: "palm-beach-match-pilot",
     name: "Palm Beach County Homebuyer Match Pilot Program",
@@ -1242,30 +1168,7 @@ const DPA_PROGRAM_SEEDS: DpaProgramSeed[] = [
   },
 
   // ─── NEW: Northeast Florida — Additional Programs ───────────────────
-  {
-    id: "jaxhfa-home-sweet-home",
-    name: "Jacksonville Housing Finance Authority (JAXHFA) Home Sweet Home Program",
-    counties: ["Duval"],
-    amount: "Up to $10,000",
-    type: "Deferred (0%, 30 yr)",
-    region: "Northeast Florida",
-    description:
-      "0% interest, 30-year deferred second mortgage paired with a JAXHFA fixed-rate first mortgage. Separate from the City of Jacksonville DPA program. FICO minimum 640.",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl: null,
-  },
-  {
-    id: "jacksonville-h2h",
-    name: "Head Start to HOME Ownership (H2H) Program — Jacksonville",
-    counties: ["Duval"],
-    amount: "Up to $50,000",
-    type: "Deferred (0%, 10 yr)",
-    region: "Northeast Florida",
-    description:
-      "HOME-funded 0% interest second/third mortgage deferred 10 years for down payment and closing costs. Buyer minimum $500 down plus home inspection cost.",
-    eligibilityUrl: "/check-dpa-eligibility",
-    programUrl: null,
-  },
+
   {
     id: "nassau-county-ship",
     name: "Nassau County SHIP Purchase Assistance Program",
@@ -1441,10 +1344,7 @@ const FLORIDA_HOUSING_PROGRAM_HIGHLIGHTS_URL =
   "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/";
 
 const FLORIDA_HOUSING_STANDARD_TERM_SHEET_URL =
-  "https://www.ehousingplus.com/wp-content/uploads/FHFC-Standard-Programs-Master-Term-Sheet-06-11-26.pdf";
-
-const FLORIDA_HOUSING_TBA_GUIDE_URL =
-  "https://www.ehousingplus.com/wp-content/uploads/TBA-GUIDE-5.16.24b.pdf";
+  "https://www.ehousingplus.com/homeownership/florida-housing-finance-corporation/program-highlights/";
 
 const FLORIDA_HOUSING_HOMETOWN_HEROES_URL =
   "https://www.floridahousing.org/live-local-act/hometown-heroes-program";
@@ -1551,9 +1451,6 @@ const BOYNTON_SHIP_FLYER_URL =
 
 const PALM_BEACH_MATCH_PILOT_URL =
   "https://discover.pbc.gov/HED/Pages/Homebuyer-Match-Pilot-Program-.aspx";
-
-const JUPITER_HELP_PROGRAMS_URL =
-  "https://www.jupiter.fl.us/515/Help-Assistance-Programs";
 
 const DELRAY_BEACH_FTHB_URL =
   "https://www.delraybeachfl.gov/government/city-departments/neighborhood-community-services/neighborhood-services-division/first-time-homeownership-program";
@@ -1687,9 +1584,6 @@ const SREC_COLUMBIA_PURCHASE_APPLICATION_URL =
 const JACKSONVILLE_HOUSING_SERVICES_URL =
   "https://www.jacksonville.gov/departments/neighborhoods/housing-and-community-development/housing-services";
 
-const JACKSONVILLE_HFA_URL =
-  "https://www.jacksonville.gov/departments/neighborhoods/housing-and-community-development/jacksonville-housing-finance-authority";
-
 const ST_JOHNS_DPA_URL = "https://www.sjcfl.us/ship-down-payment-assistance/";
 
 const ST_JOHNS_SHIP_URL =
@@ -1764,13 +1658,6 @@ const floridaHousingProgramHighlightsSource: DpaSource = {
 const floridaHousingStandardTermSheetSource: DpaSource = {
   label: "Florida Housing Homebuyer Loan Program master term sheet",
   url: FLORIDA_HOUSING_STANDARD_TERM_SHEET_URL,
-  quality: "partner",
-  accessedDate: VERIFIED_SOURCE_DATE,
-};
-
-const floridaHousingTbaGuideSource: DpaSource = {
-  label: "Florida Housing TBA lender guide",
-  url: FLORIDA_HOUSING_TBA_GUIDE_URL,
   quality: "partner",
   accessedDate: VERIFIED_SOURCE_DATE,
 };
@@ -1925,13 +1812,6 @@ const boyntonShipSource: DpaSource = {
 const palmBeachMatchPilotSource: DpaSource = {
   label: "Palm Beach County Homebuyer Match Pilot Program",
   url: PALM_BEACH_MATCH_PILOT_URL,
-  quality: "official",
-  accessedDate: VERIFIED_SOURCE_DATE,
-};
-
-const jupiterHelpProgramsSource: DpaSource = {
-  label: "Town of Jupiter Help and Assistance Programs",
-  url: JUPITER_HELP_PROGRAMS_URL,
   quality: "official",
   accessedDate: VERIFIED_SOURCE_DATE,
 };
@@ -2610,116 +2490,7 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
       ],
     },
   },
-  "florida-hfa-preferred-plus": {
-    description:
-      "Historical Fannie Mae HFA Preferred PLUS-style assistance. Current Florida Housing materials should be checked before presenting this as available because Fannie Mae TBA reservations were removed after June 28, 2024.",
-    assistance: {
-      display: "3%, 4%, or 5% of loan amount",
-      percentOfLoan: { min: 3, max: 5 },
-      maxAmountSourceUrl: FLORIDA_HOUSING_STANDARD_TERM_SHEET_URL,
-      calculationNotes:
-        "Assistance is selected as 3%, 4%, or 5% of the total first mortgage loan amount; exact payment impact depends on the paired first mortgage rate.",
-    },
-    repaymentType: "forgivable",
-    forgivenessYears: {
-      max: 5,
-      display: "Forgiven 20% per year over 5 years",
-    },
-    compatibleLoanTypes: ["conventional", "hfa"],
-    eligibility: {
-      ...floridaHousingCommonEligibility,
-      firstTimeBuyerRequired: true,
-      borrowerContributionRequired: "unknown",
-      militaryEligible: "varies",
-    },
-    limits: floridaHousingCommonLimits,
-    availability: {
-      status: "paused",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl: FLORIDA_HOUSING_TBA_GUIDE_URL,
-      notes: [
-        "The TBA lender guide states Fannie Mae is not available with reservations made June 28, 2024 or later; current program highlights show PLUS TBA under Freddie Mac HFA Advantage.",
-      ],
-    },
-    stacking: floridaHousingStacking,
-    calculator: {
-      confidence: "medium",
-      canEstimateAmount: true,
-      canDetermineBasicEligibility: false,
-      missingData: [
-        "current active-program confirmation",
-        "replacement product mapping to HFA Advantage PLUS",
-      ],
-    },
-    source: floridaHousingStandardTermSheetSource,
-    sources: [
-      floridaHousingStandardTermSheetSource,
-      floridaHousingProgramHighlightsSource,
-      floridaHousingTbaGuideSource,
-    ],
-    maintenance: {
-      status: "paused",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Do not recommend this record as an active borrower option until the current lender guide confirms active Fannie Mae HFA Preferred PLUS availability.",
-      ],
-    },
-  },
-  "florida-hfa-preferred-grant": {
-    description:
-      "Historical Fannie Mae HFA Preferred PLUS/TBA assistance record. Current Florida Housing materials should be checked before presenting this as available because Fannie Mae TBA reservations were removed after June 28, 2024.",
-    assistance: {
-      display: "3%, 4%, or 5% of loan amount",
-      percentOfLoan: { min: 3, max: 5 },
-      maxAmountSourceUrl: FLORIDA_HOUSING_TBA_GUIDE_URL,
-      calculationNotes:
-        "Amount structure is known historically, but current active availability for Fannie Mae HFA Preferred PLUS is not confirmed.",
-    },
-    repaymentType: "forgivable",
-    forgivenessYears: {
-      max: 5,
-      display: "Forgiven 20% per year over 5 years",
-    },
-    compatibleLoanTypes: ["conventional", "hfa"],
-    eligibility: {
-      ...floridaHousingCommonEligibility,
-      firstTimeBuyerRequired: true,
-      borrowerContributionRequired: "unknown",
-      militaryEligible: "varies",
-    },
-    limits: floridaHousingCommonLimits,
-    availability: {
-      status: "paused",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl: FLORIDA_HOUSING_TBA_GUIDE_URL,
-      notes: [
-        "The TBA lender guide states Fannie Mae is not available with reservations made June 28, 2024 or later; current program highlights show PLUS TBA under Freddie Mac HFA Advantage.",
-      ],
-    },
-    stacking: floridaHousingStacking,
-    calculator: {
-      confidence: "low",
-      canEstimateAmount: true,
-      canDetermineBasicEligibility: false,
-      missingData: [
-        "current active-program confirmation",
-        "replacement product mapping to HFA Advantage PLUS",
-      ],
-    },
-    source: floridaHousingTbaGuideSource,
-    sources: [
-      floridaHousingTbaGuideSource,
-      floridaHousingProgramHighlightsSource,
-      floridaHousingStandardTermSheetSource,
-    ],
-    maintenance: {
-      status: "paused",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Likely stale/legacy record; verify whether this should be redirected to the active Freddie Mac HFA Advantage PLUS record or retained only as historical content.",
-      ],
-    },
-  },
+
   "florida-hfa-advantage-plus": {
     assistance: {
       display: "3%, 4%, or 5% of loan amount",
@@ -5341,106 +5112,7 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
       ],
     },
   },
-  "marion-county-pa": {
-    description:
-      "Marion County Homebuyer Purchase Assistance appears to be the same current county-administered purchase-assistance pathway as Marion County SHIP, serving eligible buyers purchasing outside Ocala city limits; current intake is on hold.",
-    assistance: {
-      display: "Amount based on income and need; current max not published",
-      maxAmount: undefined,
-      maxAmountSourceUrl: MARION_HOUSING_URL,
-      calculationNotes:
-        "Official Marion County page does not publish a current dollar cap; the legacy seed amount should not be used for calculator estimates until Marion publishes an updated cap.",
-    },
-    repaymentType: "forgivable",
-    forgivenessYears: {
-      min: 20,
-      max: 30,
-      display:
-        "20- or 30-year second mortgage, forgiven if occupied for full term",
-    },
-    compatibleLoanTypes: ["unknown"],
-    geography: {
-      scope: "county",
-      jurisdictionLevel: "county",
-      display: "Marion County outside Ocala city limits",
-      counties: ["Marion"],
-      eligibleAreas: ["Marion County outside Ocala city limits"],
-      excludedAreas: ["City of Ocala"],
-      notes: [
-        "Official county page states the home must be in Marion County and outside Ocala city limits.",
-      ],
-    },
-    eligibility: {
-      firstTimeBuyerRequired: false,
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: "unknown",
-      primaryResidenceRequired: true,
-      homebuyerEducationRequired: true,
-      minimumCreditScore: 580,
-      householdSizeRequired: true,
-      borrowerContributionRequired: true,
-      approvedLenderRequired: true,
-      militaryEligible: "unknown",
-      propertyTypes: ["existing homes"],
-      notes: [
-        "Applicant cannot currently own a home or be under contract to purchase a home.",
-        "Applicant must be a Florida resident for at least one year.",
-        "Applicant must use the Marion County participating lender path.",
-        "Homebuyer education is required before program approval.",
-        "Buyer is responsible for some prepaid and closing-cost items.",
-      ],
-    },
-    limits: {
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: "unknown",
-      incomeBasis: "ami",
-      usesFloridaHousingLimits: false,
-      limitsSourceUrl: MARION_HOUSING_URL,
-      effectiveDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "Official county page lists income eligibility at or below 140% AMI; current purchase price cap was not found in reviewed materials.",
-      ],
-    },
-    availability: {
-      status: "paused",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl: MARION_HOUSING_URL,
-      notes: [
-        "Official county page says purchase assistance is currently on hold and new applications are not being accepted.",
-      ],
-    },
-    stacking: {
-      withFloridaHousingFirstMortgage: "unknown",
-      withHometownHeroes: "unknown",
-      withLocalPrograms: "unknown",
-      notes: [
-        "Official materials reviewed do not clearly document stacking with Florida Housing or other DPA.",
-      ],
-    },
-    calculator: {
-      confidence: "low",
-      canEstimateAmount: false,
-      canDetermineBasicEligibility: true,
-      missingData: [
-        "current maximum assistance amount",
-        "current intake reopen date after July 1, 2026",
-        "purchase price cap",
-        "compatible first mortgage loan types",
-        "stacking compatibility",
-        "deduplication decision versus marion-county-ship",
-      ],
-    },
-    source: marionHousingSource,
-    sources: [marionHousingSource, marionPurchaseAssistanceOverviewSource],
-    maintenance: {
-      status: "paused",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Treat as likely duplicate of marion-county-ship until program owner confirms whether there are two distinct Marion purchase-assistance products.",
-        "Re-check after July 1, 2026 for updated program cap and application packet.",
-      ],
-    },
-  },
+
   "gainesville-dpa": {
     description:
       "City of Gainesville Down Payment Assistance provides up to $30,000 for eligible buyers purchasing within Gainesville city limits, with assistance awarded as a due-on-sale loan that is forgiven after the 10-year term.",
@@ -8860,210 +8532,7 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
       ],
     },
   },
-  "jupiter-dpa": {
-    assistance: {
-      display: "Referral/resource only on official town page",
-      maxAmount: undefined,
-      maxAmountSourceUrl: undefined,
-      calculationNotes:
-        "The official Town of Jupiter page reviewed refers residents to Palm Beach County purchase assistance and other homeownership services; it does not confirm a town-funded $10,000 DPA program.",
-    },
-    repaymentType: "unknown",
-    compatibleLoanTypes: ["unknown"],
-    geography: {
-      scope: "city",
-      jurisdictionLevel: "city",
-      display: "Town of Jupiter",
-      counties: ["Palm Beach"],
-      cities: ["Jupiter"],
-      eligibleAreas: ["Town of Jupiter residents seeking referrals"],
-      notes: [
-        "Official page is a help/referral page rather than a distinct DPA program page.",
-      ],
-    },
-    eligibility: {
-      firstTimeBuyerRequired: "unknown",
-      incomeLimitRequired: "unknown",
-      purchasePriceLimitRequired: "unknown",
-      primaryResidenceRequired: "unknown",
-      homebuyerEducationRequired: "unknown",
-      householdSizeRequired: "unknown",
-      borrowerContributionRequired: "unknown",
-      approvedLenderRequired: "unknown",
-      militaryEligible: "unknown",
-      propertyTypes: undefined,
-      notes: [
-        "Reviewed official page refers to Palm Beach County Housing and Economic Development and Community Partners for homeownership services.",
-      ],
-    },
-    limits: {
-      incomeLimitRequired: "unknown",
-      purchasePriceLimitRequired: "unknown",
-      incomeBasis: "unknown",
-      usesFloridaHousingLimits: "unknown",
-      limitsSourceUrl: JUPITER_HELP_PROGRAMS_URL,
-      effectiveDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "No distinct town DPA limits were confirmed on the official town page.",
-      ],
-    },
-    availability: {
-      status: "unknown",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl: JUPITER_HELP_PROGRAMS_URL,
-      notes: [
-        "No distinct town DPA fund status was confirmed on the official page.",
-      ],
-    },
-    stacking: {
-      withFloridaHousingFirstMortgage: "unknown",
-      withHometownHeroes: "unknown",
-      withLocalPrograms: "unknown",
-      notes: [
-        "Treat as a referral resource until a distinct official DPA source is found.",
-      ],
-    },
-    calculator: {
-      confidence: "low",
-      canEstimateAmount: false,
-      canDetermineBasicEligibility: false,
-      missingData: [
-        "official distinct DPA program confirmation",
-        "assistance amount",
-        "eligibility rules",
-        "loan-type compatibility",
-        "stacking compatibility",
-      ],
-    },
-    source: jupiterHelpProgramsSource,
-    sources: [jupiterHelpProgramsSource],
-    maintenance: {
-      status: "unknown",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Prior $10,000 grant claim was not confirmed on the official town page; find a distinct town DPA source or consider removing/redirecting this record.",
-      ],
-    },
-  },
-  "west-palm-beach-fthb": {
-    assistance: {
-      display: "Up to $100,000",
-      maxAmount: 100000,
-      maxAmountSourceUrl:
-        "https://www.fha.com/first-time-home-buyers-program/the-city-of-west-palm-beach-first-time-homebuyers-program",
-      calculationNotes:
-        "A current partner directory lists up to $100,000; the reviewed city planning documents confirm HOME purchase assistance but a current official program page was not found.",
-    },
-    repaymentType: "deferred",
-    forgivenessYears: {
-      max: 30,
-      display:
-        "Deferred for 30 years; forgivable at maturity per partner source",
-    },
-    compatibleLoanTypes: ["unknown"],
-    geography: {
-      scope: "city",
-      jurisdictionLevel: "city",
-      display: "City of West Palm Beach",
-      counties: ["Palm Beach"],
-      cities: ["West Palm Beach"],
-      eligibleAreas: ["West Palm Beach city limits"],
-      notes: [
-        "Current partner source states properties must be within West Palm Beach city limits.",
-      ],
-    },
-    eligibility: {
-      firstTimeBuyerRequired: true,
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: true,
-      primaryResidenceRequired: true,
-      homebuyerEducationRequired: true,
-      householdSizeRequired: true,
-      borrowerContributionRequired: "unknown",
-      approvedLenderRequired: "unknown",
-      militaryEligible: "unknown",
-      propertyTypes: ["existing home", "new construction"],
-      notes: [
-        "Partner source states applicant must not have owned a home in the last three years.",
-        "Official annual action plan materials confirm the city uses HOME Purchase Assistance with HOME recapture provisions.",
-      ],
-    },
-    limits: {
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: true,
-      incomeBasis: "hud",
-      usesFloridaHousingLimits: false,
-      limitsSourceUrl:
-        "https://www.fha.com/first-time-home-buyers-program/the-city-of-west-palm-beach-first-time-homebuyers-program",
-      effectiveDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "Partner source lists HUD/HOME-style household income limits and a $568,557 maximum purchase price; current official program limits need direct confirmation.",
-      ],
-    },
-    availability: {
-      status: "unknown",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl:
-        "https://www.fha.com/first-time-home-buyers-program/the-city-of-west-palm-beach-first-time-homebuyers-program",
-      notes: [
-        "A current official application/funding status page was not found during this pass.",
-      ],
-    },
-    stacking: {
-      withFloridaHousingFirstMortgage: "unknown",
-      withHometownHeroes: "unknown",
-      withLocalPrograms: "unknown",
-      notes: [
-        "Stacking rules were not confirmed in the reviewed official city materials.",
-      ],
-    },
-    calculator: {
-      confidence: "low",
-      canEstimateAmount: true,
-      canDetermineBasicEligibility: false,
-      missingData: [
-        "current official program page",
-        "current funding/application status",
-        "compatible first mortgage loan types",
-        "borrower contribution rule",
-        "stacking compatibility",
-      ],
-    },
-    source: {
-      label: "FHA.com West Palm Beach First-Time Homebuyers Program",
-      url: "https://www.fha.com/first-time-home-buyers-program/the-city-of-west-palm-beach-first-time-homebuyers-program",
-      quality: "partner",
-      accessedDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "Used because a current city program page was not located; city HOME purchase assistance is separately evidenced in city planning materials.",
-      ],
-    },
-    sources: [
-      {
-        label: "FHA.com West Palm Beach First-Time Homebuyers Program",
-        url: "https://www.fha.com/first-time-home-buyers-program/the-city-of-west-palm-beach-first-time-homebuyers-program",
-        quality: "partner",
-        accessedDate: VERIFIED_SOURCE_DATE,
-      },
-      {
-        label: "City of West Palm Beach 2023 Annual Action Plan",
-        url: "https://www.wpb.org/files/assets/city/v/2/housing/documents/caper-hopwa-reports/060923-draft-fy23-action-plan-for-public-review.pdf",
-        quality: "official",
-        accessedDate: VERIFIED_SOURCE_DATE,
-        notes: [
-          "Confirms city HOME Purchase Assistance recapture provisions, but not current amount or application status.",
-        ],
-      },
-    ],
-    maintenance: {
-      status: "unknown",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Find the current City of West Palm Beach Housing and Community Development program page or application packet before using as high-confidence calculator data.",
-        "Confirm whether the $100,000 maximum and purchase price cap are current.",
-      ],
-    },
-  },
+
   "riviera-beach-renaissance": {
     assistance: {
       display: "Up to $50,000",
@@ -9483,212 +8952,7 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
       ],
     },
   },
-  "jaxhfa-home-sweet-home": {
-    assistance: {
-      display: "Up to $10,000",
-      maxAmount: 10000,
-      maxAmountSourceUrl: JACKSONVILLE_HFA_URL,
-      calculationNotes:
-        "Prior JHFA annual-report evidence listed $10,000 DPA, but the public annual-report file has moved offline; verify live terms with JHFA or a participating lender before exact recommendations.",
-    },
-    repaymentType: "deferred",
-    forgivenessYears: undefined,
-    compatibleLoanTypes: ["hfa", "unknown"],
-    geography: {
-      scope: "county",
-      jurisdictionLevel: "county",
-      display: "Duval County / Jacksonville HFA",
-      counties: ["Duval"],
-      eligibleAreas: ["Duval County"],
-      notes: [
-        "JHFA exists to address affordable housing needs in Duval County.",
-      ],
-    },
-    eligibility: {
-      firstTimeBuyerRequired: true,
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: true,
-      primaryResidenceRequired: true,
-      homebuyerEducationRequired: "unknown",
-      minimumCreditScore: 640,
-      householdSizeRequired: true,
-      borrowerContributionRequired: "unknown",
-      approvedLenderRequired: true,
-      militaryEligible: "unknown",
-      propertyTypes: ["unknown"],
-      notes: [
-        "Program is accessed through participating lenders with an affordable 30-year fixed-rate first mortgage.",
-        "Current JHFA public page confirms the authority and MCC program but does not expose the latest Home Sweet Home term sheet.",
-      ],
-    },
-    limits: {
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: true,
-      incomeBasis: "program_specific",
-      usesFloridaHousingLimits: false,
-      limitsSourceUrl: JACKSONVILLE_HFA_URL,
-      effectiveDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "Current public JHFA page does not publish borrower income, purchase price, or DPA term limits; verify current limits with JHFA/lender before calculator decisions.",
-      ],
-    },
-    availability: {
-      status: "unknown",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl: JACKSONVILLE_HFA_URL,
-      notes: [
-        "JHFA page remains live and says annual reports can be requested by email; current Home Sweet Home rate/DPA terms were not published on the reviewed page.",
-      ],
-    },
-    stacking: {
-      withFloridaHousingFirstMortgage: "not_allowed",
-      withHometownHeroes: "unknown",
-      withLocalPrograms: "conditional",
-      notes: [
-        "Program pairs with the JHFA first mortgage; other local-program stacking requires lender review.",
-      ],
-    },
-    calculator: {
-      confidence: "low",
-      canEstimateAmount: true,
-      canDetermineBasicEligibility: false,
-      missingData: [
-        "current lender term sheet",
-        "current interest rate",
-        "current income and purchase price limits",
-        "homebuyer education rule",
-        "borrower contribution rule",
-        "stacking compatibility",
-      ],
-    },
-    source: {
-      label: "Jacksonville Housing Finance Authority",
-      url: JACKSONVILLE_HFA_URL,
-      quality: "official",
-      accessedDate: VERIFIED_SOURCE_DATE,
-    },
-    sources: [
-      {
-        label: "Jacksonville Housing Finance Authority",
-        url: JACKSONVILLE_HFA_URL,
-        quality: "official",
-        accessedDate: VERIFIED_SOURCE_DATE,
-      },
-    ],
-    maintenance: {
-      status: "unknown",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Prior annual-report source URL is no longer live; request current JHFA annual report or lender term sheet.",
-        "Pull current JHFA participating-lender term sheet for live rate, DPA amount, and exact borrower eligibility.",
-      ],
-    },
-  },
-  "jacksonville-h2h": {
-    description:
-      "City of Jacksonville Headstart to Homeownership (H2H) Program providing up to $25,000 for down payment and closing-cost assistance to eligible buyers purchasing in Jacksonville/Duval County.",
-    assistance: {
-      display: "Up to $25,000",
-      maxAmount: 25000,
-      percentOfPurchasePrice: undefined,
-      maxAmountSourceUrl: JACKSONVILLE_HOUSING_SERVICES_URL,
-      calculationNotes:
-        "Current Jacksonville Housing Services page states H2H offers financial assistance up to $25,000 for down payment and closing costs; old detailed flyer URL is no longer live.",
-    },
-    repaymentType: "deferred",
-    forgivenessYears: {
-      min: 3,
-      display:
-        "Repayment terms change after 36 months; sale before 36 months triggers full repayment",
-    },
-    compatibleLoanTypes: ["unknown"],
-    geography: {
-      scope: "county",
-      jurisdictionLevel: "city",
-      display: "Jacksonville / Duval County",
-      counties: ["Duval"],
-      cities: ["Jacksonville"],
-      eligibleAreas: ["Consolidated City of Jacksonville"],
-    },
-    eligibility: {
-      firstTimeBuyerRequired: true,
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: true,
-      primaryResidenceRequired: true,
-      homebuyerEducationRequired: "unknown",
-      householdSizeRequired: true,
-      borrowerContributionRequired: true,
-      approvedLenderRequired: true,
-      militaryEligible: "unknown",
-      propertyTypes: ["single-family", "patio home", "townhome", "condominium"],
-      notes: [
-        "Current official page says applicants must meet HUD household income criteria, must not currently own a home, and must occupy the home as a primary residence.",
-        "All homes must comply with Section 8 Housing Quality Standards before closing.",
-        "Eligible homes cannot be tenant occupied unless the tenant is the buyer.",
-      ],
-    },
-    limits: {
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: true,
-      incomeBasis: "ami",
-      usesFloridaHousingLimits: false,
-      limitsSourceUrl: JACKSONVILLE_HOUSING_SERVICES_URL,
-      effectiveDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "Current official page says total gross household income cannot exceed 80% AMI for Duval County as established by HUD.",
-        "Old 2025 flyer purchase-price details are no longer available at the prior URL; verify current cap with Housing Services before exact eligibility.",
-      ],
-    },
-    availability: {
-      status: "available",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl: JACKSONVILLE_HOUSING_SERVICES_URL,
-      notes: [
-        "Jacksonville Housing Services page lists H2H assistance up to $25,000 and says the program is subject to funding limitations.",
-      ],
-    },
-    stacking: {
-      withFloridaHousingFirstMortgage: "unknown",
-      withHometownHeroes: "unknown",
-      withLocalPrograms: "unknown",
-      notes: [
-        "Official flyer says repayment is subject to mortgage rules and lender requirements; stacking is not explicitly documented.",
-      ],
-    },
-    calculator: {
-      confidence: "medium",
-      canEstimateAmount: true,
-      canDetermineBasicEligibility: true,
-      missingData: [
-        "homebuyer education rule",
-        "compatible first mortgage loan types",
-        "stacking compatibility",
-        "current program funding level",
-      ],
-    },
-    source: {
-      label: "City of Jacksonville Housing Services",
-      url: JACKSONVILLE_HOUSING_SERVICES_URL,
-      quality: "official",
-      accessedDate: VERIFIED_SOURCE_DATE,
-    },
-    sources: [
-      {
-        label: "City of Jacksonville Housing Services",
-        url: JACKSONVILLE_HOUSING_SERVICES_URL,
-        quality: "official",
-        accessedDate: VERIFIED_SOURCE_DATE,
-      },
-    ],
-    maintenance: {
-      status: "active",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Prior April 2025 flyer URL is no longer live; locate current detailed H2H program flyer or application packet.",
-        "Confirm current participating lender list and whether the pilot remains open before borrower-facing recommendations.",
-      ],
-    },
-  },
+
   "lake-county-ship": {
     assistance: {
       display: "$30,000-$50,000 by income category",
@@ -10326,7 +9590,7 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
       display: "Up to $20,000",
       maxAmount: 20000,
       maxAmountSourceUrl:
-        "https://www.ci.marathon.fl.us/planning/page/first-time-home-buyers",
+        "https://www.ci.marathon.fl.us/departments/planning/affordable_workforce_housing/first_time_home_buyers.php",
       calculationNotes:
         "Official city page lists up to $20,000 in down payment assistance loans; 2025 staff report shows recent loans were issued at $10,000 and $20,000.",
     },
@@ -10366,7 +9630,7 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
       incomeBasis: "program_specific",
       usesFloridaHousingLimits: false,
       limitsSourceUrl:
-        "https://www.ci.marathon.fl.us/planning/page/first-time-home-buyers",
+        "https://www.ci.marathon.fl.us/departments/planning/affordable_workforce_housing/first_time_home_buyers.php",
       effectiveDate: VERIFIED_SOURCE_DATE,
       notes: [
         "Official page confirms income targeting but does not clearly publish current income or purchase price caps in the page text.",
@@ -10403,14 +9667,14 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
     },
     source: {
       label: "City of Marathon First Time Home Buyers",
-      url: "https://www.ci.marathon.fl.us/planning/page/first-time-home-buyers",
+      url: "https://www.ci.marathon.fl.us/departments/planning/affordable_workforce_housing/first_time_home_buyers.php",
       quality: "official",
       accessedDate: VERIFIED_SOURCE_DATE,
     },
     sources: [
       {
         label: "City of Marathon First Time Home Buyers",
-        url: "https://www.ci.marathon.fl.us/planning/page/first-time-home-buyers",
+        url: "https://www.ci.marathon.fl.us/departments/planning/affordable_workforce_housing/first_time_home_buyers.php",
         quality: "official",
         accessedDate: VERIFIED_SOURCE_DATE,
       },
@@ -11816,118 +11080,7 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
       ],
     },
   },
-  "salute-our-soldiers": {
-    assistance: {
-      display: "Legacy military DPA; current active terms not confirmed",
-      maxAmount: undefined,
-      maxAmountSourceUrl: undefined,
-      calculationNotes:
-        "Florida Housing published historical Salute Our Soldiers materials, but current active 2026 Florida Housing/eHousingPlus program materials do not clearly present this as a standalone active program.",
-    },
-    repaymentType: "unknown",
-    forgivenessYears: undefined,
-    compatibleLoanTypes: ["fha", "va", "usda", "conventional", "unknown"],
-    geography: {
-      scope: "statewide",
-      jurisdictionLevel: "florida_statewide",
-      display: "Statewide, if active",
-      counties: [],
-      eligibleAreas: ["Florida"],
-      notes: [
-        "Treat as historical/uncertain until current Florida Housing or administrator materials confirm availability.",
-      ],
-    },
-    eligibility: {
-      firstTimeBuyerRequired: "unknown",
-      incomeLimitRequired: "unknown",
-      purchasePriceLimitRequired: "unknown",
-      primaryResidenceRequired: "unknown",
-      homebuyerEducationRequired: "unknown",
-      householdSizeRequired: "unknown",
-      borrowerContributionRequired: "unknown",
-      approvedLenderRequired: "unknown",
-      militaryEligible: true,
-      propertyTypes: undefined,
-      notes: [
-        "Historical flyer targeted military service members and veterans, but current borrower rules were not confirmed in active Florida Housing/eHousingPlus materials.",
-      ],
-    },
-    limits: {
-      incomeLimitRequired: "unknown",
-      purchasePriceLimitRequired: "unknown",
-      incomeBasis: "unknown",
-      usesFloridaHousingLimits: "unknown",
-      limitsSourceUrl:
-        "https://www.floridahousing.org/docs/default-source/programs/homebuyers/salute-our-soliders-military-loan-programs-flyer.pdf?sfvrsn=b478fd7b_2",
-      effectiveDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "Current income and purchase price limits were not confirmed from active materials.",
-      ],
-    },
-    availability: {
-      status: "unknown",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl:
-        "https://www.floridahousing.org/docs/default-source/programs/homebuyers/salute-our-soliders-military-loan-programs-flyer.pdf?sfvrsn=b478fd7b_2",
-      notes: [
-        "Historical Florida Housing flyer was found; active current availability was not confirmed.",
-      ],
-    },
-    stacking: {
-      withFloridaHousingFirstMortgage: "unknown",
-      withHometownHeroes: "unknown",
-      withLocalPrograms: "unknown",
-      notes: [
-        "Do not stack or recommend until current active program status is verified.",
-      ],
-    },
-    calculator: {
-      confidence: "low",
-      canEstimateAmount: false,
-      canDetermineBasicEligibility: false,
-      missingData: [
-        "current active program confirmation",
-        "assistance amount",
-        "repayment terms",
-        "income limits",
-        "purchase price limits",
-        "compatible first mortgage loan types",
-        "homebuyer education rule",
-        "stacking compatibility",
-      ],
-    },
-    source: {
-      label: "Florida Housing historical Salute Our Soldiers flyer",
-      url: "https://www.floridahousing.org/docs/default-source/programs/homebuyers/salute-our-soliders-military-loan-programs-flyer.pdf?sfvrsn=b478fd7b_2",
-      quality: "official",
-      accessedDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "Historical source only; current active availability requires separate confirmation.",
-      ],
-    },
-    sources: [
-      {
-        label: "Florida Housing historical Salute Our Soldiers flyer",
-        url: "https://www.floridahousing.org/docs/default-source/programs/homebuyers/salute-our-soliders-military-loan-programs-flyer.pdf?sfvrsn=b478fd7b_2",
-        quality: "official",
-        accessedDate: VERIFIED_SOURCE_DATE,
-      },
-      {
-        label: "Salute Our Soldiers current partner summary",
-        url: "https://www.saluteoursoldiersflorida.com/",
-        quality: "partner",
-        accessedDate: VERIFIED_SOURCE_DATE,
-      },
-    ],
-    maintenance: {
-      status: "unknown",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Find current Florida Housing/eHousingPlus lender guide or official announcement before treating this as active.",
-        "This may be superseded by or confused with Hometown Heroes military/veteran eligibility.",
-      ],
-    },
-  },
+
   "miami-dade-advocacy-trust": {
     assistance: {
       display: "Up to $28,000",
@@ -12141,120 +11294,7 @@ const VERIFIED_PROGRAM_OVERRIDES: Record<string, DpaProgramOverride> = {
       ],
     },
   },
-  "broward-county-cdbg": {
-    description:
-      "Legacy record for Broward purchase assistance/gap funding. Current official Broward materials describe the county Homebuyer Purchase Assistance program and funding by community rather than a separate clearly named countywide CDBG product.",
-    assistance: {
-      display:
-        "Community-specific Broward HPA funding; not a standalone 3% estimate",
-      maxAmount: undefined,
-      maxAmountSourceUrl: undefined,
-      calculationNotes:
-        "Official Broward funding table lists assistance by community and does not clearly confirm the legacy 3% CDBG estimate as a standalone calculator amount.",
-    },
-    repaymentType: "deferred",
-    forgivenessYears: undefined,
-    compatibleLoanTypes: ["unknown"],
-    geography: {
-      scope: "county",
-      jurisdictionLevel: "county",
-      display: "Broward County participating communities",
-      counties: ["Broward"],
-      eligibleAreas: ["Participating Broward County communities"],
-      notes: [
-        "Funding and eligibility vary by participating municipality/community and current funding table.",
-      ],
-    },
-    eligibility: {
-      firstTimeBuyerRequired: true,
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: "unknown",
-      primaryResidenceRequired: true,
-      homebuyerEducationRequired: true,
-      householdSizeRequired: true,
-      borrowerContributionRequired: "unknown",
-      approvedLenderRequired: true,
-      militaryEligible: "unknown",
-      propertyTypes: ["unknown"],
-      notes: [
-        "Broward official homebuyer page says lender guidelines are used and household income must be certified by Broward County.",
-      ],
-    },
-    limits: {
-      incomeLimitRequired: true,
-      purchasePriceLimitRequired: "unknown",
-      incomeBasis: "hud",
-      usesFloridaHousingLimits: false,
-      limitsSourceUrl: BROWARD_HPA_FUNDS_URL,
-      effectiveDate: VERIFIED_SOURCE_DATE,
-      notes: [
-        "Current 6/26 funding table lists 80% AMI for most communities, 120% AMI for Hollywood, and different funding amounts by community.",
-      ],
-    },
-    availability: {
-      status: "limited",
-      statusLastChecked: VERIFIED_SOURCE_DATE,
-      sourceUrl: BROWARD_HPA_URL,
-      notes: [
-        "Official Broward page says programs are first-come, first-qualified, first-served until funds are expended.",
-      ],
-    },
-    stacking: {
-      withFloridaHousingFirstMortgage: "unknown",
-      withHometownHeroes: "unknown",
-      withLocalPrograms: "conditional",
-      notes: [
-        "Legacy CDBG/gap-filler framing should be confirmed with Broward lender guidelines before stacking.",
-      ],
-    },
-    calculator: {
-      confidence: "low",
-      canEstimateAmount: false,
-      canDetermineBasicEligibility: false,
-      missingData: [
-        "official standalone CDBG product confirmation",
-        "community-specific assistance amount",
-        "purchase price cap",
-        "repayment/forgiveness terms",
-        "compatible first mortgage loan types",
-        "borrower contribution rule",
-        "stacking compatibility",
-      ],
-    },
-    source: {
-      label: "Broward County Housing Program Services",
-      url: BROWARD_HPA_URL,
-      quality: "official",
-      accessedDate: VERIFIED_SOURCE_DATE,
-    },
-    sources: [
-      {
-        label: "Broward County Housing Program Services",
-        url: BROWARD_HPA_URL,
-        quality: "official",
-        accessedDate: VERIFIED_SOURCE_DATE,
-      },
-      {
-        label: "Broward County homebuyer programs",
-        url: BROWARD_HPA_URL,
-        quality: "official",
-        accessedDate: VERIFIED_SOURCE_DATE,
-      },
-      {
-        label: "Broward County HPA funds table",
-        url: BROWARD_HPA_FUNDS_URL,
-        quality: "official",
-        accessedDate: VERIFIED_SOURCE_DATE,
-      },
-    ],
-    maintenance: {
-      status: "limited",
-      lastVerified: VERIFIED_SOURCE_DATE,
-      needsReviewReasons: [
-        "Consider consolidating this legacy record with Broward County HPA unless a distinct CDBG purchase-assistance product is confirmed.",
-      ],
-    },
-  },
+
   "hands-of-central-florida": {
     assistance: {
       display: "Education/counseling pathway, not a direct DPA award",
@@ -13267,6 +12307,71 @@ function mergeProgramOverride(
   };
 }
 
+function applyGuideUpdate(
+  program: FloridaDpaProgram,
+  update?: DpaGuideUpdate,
+): FloridaDpaProgram {
+  if (!update) return program;
+
+  const isOpen = update.availability === "available";
+  const maxChanged = update.maxAmount !== program.assistance.maxAmount;
+  const { calculator } = program;
+
+  return {
+    ...program,
+    name: update.name,
+    description: update.description,
+    typeDisplay: update.type,
+    repaymentType: update.repaymentType ?? program.repaymentType,
+    forgivenessYears: update.forgivenessYears ?? program.forgivenessYears,
+    assistance: {
+      ...program.assistance,
+      display: update.amount,
+      maxAmount: update.maxAmount,
+      minAmount: maxChanged ? undefined : program.assistance.minAmount,
+      calculationNotes: maxChanged
+        ? undefined
+        : program.assistance.calculationNotes,
+      maxAmountSourceUrl:
+        update.sourceUrl ?? program.assistance.maxAmountSourceUrl,
+    },
+    eligibility: {
+      ...program.eligibility,
+      minimumCreditScore:
+        update.minimumCreditScore ?? program.eligibility.minimumCreditScore,
+    },
+    availability: {
+      status: update.availability,
+      statusLastChecked: GUIDE_VERIFIED_DATE,
+      sourceUrl: update.sourceUrl ?? program.availability.sourceUrl,
+      notes: [update.statusNote],
+    },
+    calculator: {
+      ...calculator,
+      confidence:
+        isOpen && calculator.confidence === "low"
+          ? "medium"
+          : calculator.confidence,
+      canEstimateAmount:
+        update.maxAmount !== undefined ||
+        program.assistance.percentOfLoan !== undefined,
+      canDetermineBasicEligibility:
+        isOpen || calculator.canDetermineBasicEligibility,
+      // Drop reminders the guide has since answered.
+      missingData: calculator.missingData.filter(
+        (item) =>
+          !(update.maxAmount && /amount|award|maximum|\bcap\b/i.test(item)) &&
+          !(isOpen && /fund|availab|status|intake|active|open/i.test(item)),
+      ),
+    },
+    maintenance: {
+      ...program.maintenance,
+      status: update.maintenance,
+      lastVerified: GUIDE_VERIFIED_DATE,
+    },
+  };
+}
+
 function toFloridaDpaProgram(seed: DpaProgramSeed): FloridaDpaProgram {
   const sourceQuality = inferSourceQuality(seed.programUrl);
   const assistance = buildAssistanceAmount(seed);
@@ -13310,7 +12415,10 @@ function toFloridaDpaProgram(seed: DpaProgramSeed): FloridaDpaProgram {
     },
   };
 
-  return mergeProgramOverride(baseProgram, VERIFIED_PROGRAM_OVERRIDES[seed.id]);
+  return applyGuideUpdate(
+    mergeProgramOverride(baseProgram, VERIFIED_PROGRAM_OVERRIDES[seed.id]),
+    GUIDE_UPDATES[seed.id],
+  );
 }
 
 export const FLORIDA_DPA_PROGRAMS: FloridaDpaProgram[] =

@@ -4,9 +4,9 @@ import Image from "next/image";
 const articles = [
   {
     category: "Best Florida Home Buyer Programs",
-    title: "105 Florida First-Time Home Buyer Grants & Programs (2026 Guide)",
+    title: "96 Florida First-Time Home Buyer Grants & Programs | 2027",
     description:
-      "Explore 105 Florida first-time homebuyer grants and assistance programs for 2026. Learn eligibility, benefits, and how to qualify statewide and locally.",
+      "Explore 96 Florida first-time homebuyer grants and assistance programs for 2027. Learn eligibility, benefits, and how to qualify statewide and locally.",
     href: "/learn/first-time-homebuyer/grants-and-programs",
     image: "/images/guides/florida-first-time-homebuyer-grants.webp",
     readTime: "33 min read",
@@ -70,8 +70,8 @@ export function ExpertGuides() {
             From Our <span className="text-brand-green">Experts</span>
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-dark-green/60">
-            Discover our most trusted guides and expert-written resources to help
-            you buy a home in Florida with confidence.
+            Discover our most trusted guides and expert-written resources to
+            help you buy a home in Florida with confidence.
           </p>
         </div>
 

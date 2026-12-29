@@ -283,10 +283,9 @@ const config: ProductPageConfig = {
         },
         {
           category: "Best Florida Home Buyer Programs",
-          title:
-            "105 Florida First-Time Home Buyer Grants & Programs (2026 Guide)",
+          title: "96 Florida First-Time Home Buyer Grants & Programs | 2027",
           description:
-            "Explore 105 Florida first-time homebuyer grants and assistance programs for 2026.",
+            "Explore 96 Florida first-time homebuyer grants and assistance programs for 2027.",
           href: "/learn/first-time-homebuyer/grants-and-programs",
           image: "/images/guides/florida-first-time-homebuyer-grants.webp",
           readTime: "12 min read",
