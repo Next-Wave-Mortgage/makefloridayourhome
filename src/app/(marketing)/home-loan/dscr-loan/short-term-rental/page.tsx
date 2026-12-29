@@ -11,11 +11,11 @@ const ogImage =
   "https://www.makefloridayourhome.com/images/og/florida-short-term-rental-dscr-loan.webp";
 
 export const metadata: Metadata = {
-  title: "DSCR Loans for Airbnb & Short-Term Rentals in Florida",
+  title: "Short-Term Rental Loans in Florida: DSCR for Airbnb",
   description:
     "Finance a Florida Airbnb or vacation rental with a DSCR loan. Qualify on short-term rental income, not tax returns — from Orlando to the beaches.",
   openGraph: {
-    title: "DSCR Loans for Airbnb & Short-Term Rentals in Florida",
+    title: "Short-Term Rental Loans in Florida: DSCR for Airbnb",
     description:
       "Qualify for a Florida vacation rental loan on the property's Airbnb income — no tax returns, close in an LLC.",
     url: "https://www.makefloridayourhome.com/home-loan/dscr-loan/short-term-rental",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DSCR Loans for Airbnb & Short-Term Rentals in Florida",
+    title: "Short-Term Rental Loans in Florida: DSCR for Airbnb",
     description:
       "Qualify for a Florida vacation rental loan on the property's Airbnb income — no tax returns, close in an LLC.",
     images: [ogImage],
@@ -231,15 +231,7 @@ const config: ProductPageConfig = {
         ],
         [
           "Recent legislation",
-          "A 2024 bill that would have overhauled vacation rental rules (SB 280) was vetoed, so the existing framework is unchanged.",
-        ],
-        [
-          "Orlando vs. Kissimmee",
-          "The City of Orlando allows home sharing only when the owner lives on-site and is present. Many resort communities in Osceola County (Kissimmee) — such as ChampionsGate and Reunion — are zoned and built for vacation rentals.",
-        ],
-        [
-          "Beach and South Florida cities",
-          "Rules vary widely along the coasts, and some cities enforce long-standing restrictions with steep fines. Check the specific city and neighborhood.",
+          "A 2024 bill that would have overhauled vacation rental rules (SB 280) was vetoed, and the 2025 and 2026 sessions left the framework in place.",
         ],
         [
           "Licensing",
@@ -251,6 +243,119 @@ const config: ProductPageConfig = {
         ],
       ],
       caption: "Florida short-term rental rules investors should know",
+    },
+    {
+      type: "table",
+      heading: (
+        <>
+          Where Can You <span className="text-brand-green">Airbnb</span> a Whole
+          Home?
+        </>
+      ),
+      intro:
+        "Start here before you make an offer. If the city won't allow nightly rentals, the loan has to qualify on long-term rent instead.",
+      compact: true,
+      headers: ["Location", "Investor-Owned Whole Home"],
+      rows: [
+        [
+          <a
+            key="0"
+            href="https://orlando.gov/Building-Development/Planning-Approvals/Apply-for-Home-Sharing-Registration"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-green underline-offset-2 hover:underline"
+          >
+            Orlando
+          </a>,
+          "Not in residential districts. Home sharing needs an on-site host, and whole-unit rentals are limited to certain office, mixed-use, and activity center zones.",
+        ],
+        [
+          <a
+            key="1"
+            href="https://www.osceola.org/My-Property/Zoning-and-Land-Use/Zoning-Designation/STRPD"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-green underline-offset-2 hover:underline"
+          >
+            Kissimmee area (Osceola County)
+          </a>,
+          "Yes, where the zoning or the county's short-term rental overlay allows it. Resort communities such as ChampionsGate and Reunion are built for it.",
+        ],
+        [
+          <a
+            key="2"
+            href="https://www.stpete.org/residents/housing/homeowners/accessory_dwelling_units.php"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-green underline-offset-2 hover:underline"
+          >
+            St. Petersburg
+          </a>,
+          "Mostly no. Homes in residential areas are limited to three rentals of under 30 days in any 365-day period.",
+        ],
+        [
+          <a
+            key="3"
+            href="https://www.fortlauderdale.gov/Government/Departments/Community-Services/Community-Enhancement-and-Compliance/Administrative-Services/Vacation-Rental-Program"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-green underline-offset-2 hover:underline"
+          >
+            Fort Lauderdale
+          </a>,
+          "Yes, with city registration, an inspection, and a certificate of compliance before you rent.",
+        ],
+        [
+          <a
+            key="4"
+            href="https://www.miami.gov/Permits-Construction/Short-Term-RentalLodging-Procedures"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-green underline-offset-2 hover:underline"
+          >
+            City of Miami
+          </a>,
+          "Not for single-family homes and duplexes in T3 and T4-R zones. Other zones need city approval first.",
+        ],
+        [
+          <a
+            key="5"
+            href="https://www.miamibeachfl.gov/business/vacation-short-term-rentals/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-green underline-offset-2 hover:underline"
+          >
+            Miami Beach
+          </a>,
+          "Not in single-family homes. Rentals of six months or less are allowed only in mapped zones.",
+        ],
+        [
+          <a
+            key="6"
+            href="https://www.collier.gov/Resident-Resources/Leisure-and-Community/Short-Term-Vacation-Rental-Registration"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-green underline-offset-2 hover:underline"
+          >
+            Naples area (unincorporated Collier)
+          </a>,
+          "Register with the county if you rent for under 30 days more than three times a year. The City of Naples has its own rules.",
+        ],
+        [
+          <a
+            key="7"
+            href="https://cityofkeywest-fl.gov/m/faq?cat=31"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-brand-green underline-offset-2 hover:underline"
+          >
+            Key West
+          </a>,
+          "Very hard. Stays of 28 days or less need a transient license, and the city caps new ones.",
+        ],
+      ],
+      caption:
+        "Short-term rental rules for investor-owned homes in popular Florida markets",
     },
     {
       type: "promo",

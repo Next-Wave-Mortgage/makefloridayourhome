@@ -46,6 +46,8 @@ export type ProductSection =
       /** Cells may contain inline links. */
       rows: ReactNode[][];
       caption: string;
+      /** Fit the table on phones without sideways scrolling. */
+      compact?: boolean;
     }
   | {
       type: "cards";
@@ -244,6 +246,7 @@ function renderSection(section: ProductSection, bg: Bg) {
               headers={section.headers}
               rows={section.rows}
               caption={section.caption}
+              compact={section.compact}
             />
           </div>
         </SectionShell>

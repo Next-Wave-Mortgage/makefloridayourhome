@@ -5,6 +5,21 @@ import {
   type ProductPageConfig,
 } from "@/components/sections/ProductPage";
 import { philReviewer } from "@/lib/entity";
+import { FLORIDA_COUNTIES } from "@/data/dscr/florida-counties";
+import {
+  monthlyInsurance,
+  monthlyPrincipalAndInterest,
+  monthlyTaxes,
+} from "@/lib/dscr-math";
+
+const usd = (n: number) =>
+  `$${(Math.round(n / 10) * 10).toLocaleString("en-US")}`;
+
+const exampleCounty = FLORIDA_COUNTIES.find((c) => c.name === "Hillsborough")!;
+const examplePi = monthlyPrincipalAndInterest(300_000, 0.07);
+const exampleTaxes = monthlyTaxes(400_000, exampleCounty);
+const exampleInsurance = monthlyInsurance(400_000, exampleCounty);
+const examplePayment = examplePi + exampleTaxes + exampleInsurance;
 
 const ogImage =
   "https://www.makefloridayourhome.com/images/og/florida-dscr-cash-out-refinance.webp";
@@ -164,13 +179,35 @@ const config: ProductPageConfig = {
           "– $9,000",
         ],
         ["Cash to you at closing", "About $111,000"],
-        [
-          "Does the rent still cover the payment?",
-          "The new, larger payment must still meet your program's DSCR minimum",
-        ],
       ],
       caption:
         "Example DSCR cash-out refinance calculation for a Florida rental",
+    },
+    {
+      type: "table",
+      heading: (
+        <>
+          How Much <span className="text-brand-green">Rent</span> the New Loan
+          Needs
+        </>
+      ),
+      intro:
+        "The bigger loan has to pass the DSCR test too. Here's the same $400,000 rental in Hillsborough County (Tampa) with a new $300,000 loan at 7%.",
+      compact: true,
+      headers: ["Monthly Cost", "Example"],
+      rows: [
+        ["Principal and interest", usd(examplePi)],
+        ["Property taxes", usd(exampleTaxes)],
+        ["Landlord insurance", usd(exampleInsurance)],
+        ["Rent needed for a 1.0 DSCR", usd(examplePayment)],
+        ["Rent needed for a 1.25 DSCR", usd(examplePayment * 1.25)],
+        [
+          "If your rent is lower",
+          "Take less cash, choose interest-only payments, or shop the insurance. Each one lowers the rent you need.",
+        ],
+      ],
+      caption:
+        "Rent needed to qualify for a DSCR cash-out refinance on a $400,000 Tampa rental",
     },
     {
       type: "cards",

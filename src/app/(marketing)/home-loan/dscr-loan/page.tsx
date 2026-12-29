@@ -5,13 +5,14 @@ import {
   productIcons,
   type ProductPageConfig,
 } from "@/components/sections/ProductPage";
+import { CountyRentTable } from "@/components/sections/CountyRentTable";
 
 export const metadata: Metadata = {
-  title: "DSCR Loans in Florida — Qualify on Rental Income, No Tax Returns",
+  title: "DSCR Loans in Florida: Requirements, Down Payment, No Tax Returns",
   description:
-    "Get a DSCR loan in Florida for your investment property. Qualify on the property's rental income — no W-2s, no tax returns, close in an LLC. Check eligibility in minutes.",
+    "Florida DSCR loan requirements: 620+ credit, 15% to 25% down, and rent that covers the payment. No tax returns. See the rent you need in all 67 counties.",
   openGraph: {
-    title: "DSCR Loans in Florida — Qualify on Rental Income, No Tax Returns",
+    title: "DSCR Loans in Florida: Requirements, Down Payment, No Tax Returns",
     description:
       "Get a DSCR loan in Florida for your investment property. Qualify on rental income — no W-2s or tax returns. Check eligibility in minutes.",
     url: "https://www.makefloridayourhome.com/home-loan/dscr-loan",
@@ -74,15 +75,17 @@ const config: ProductPageConfig = {
       type: "table",
       heading: (
         <>
-          <span className="text-brand-green">DSCR</span> Loan at a Glance
+          Florida <span className="text-brand-green">DSCR Loan</span>{" "}
+          Requirements
         </>
       ),
       intro:
         "A DSCR (debt service coverage ratio) loan qualifies you on the investment property's rental income instead of your personal income — built for Florida real estate investors, self-employed buyers, and anyone scaling a rental portfolio.",
+      compact: true,
       headers: ["Feature", "Details"],
       rows: [
-        ["Down Payment", "Typically 20% minimum; stronger terms at 25%+"],
-        ["Credit Score", "620+ accepted by most lenders; best pricing at 700+"],
+        ["Down Payment", "Usually 20% to 25%; from 15% with strong credit"],
+        ["Credit Score", "620+ accepted by most lenders; best pricing at 740+"],
         [
           "Income Documentation",
           "None — qualification is based on the property's rent, not your income",
@@ -107,6 +110,11 @@ const config: ProductPageConfig = {
           "Occupancy",
           "Investment properties only — not for primary residences",
         ],
+        ["Reserves", "Commonly 3 to 6 months of payments after closing"],
+        [
+          "Loan Amount",
+          "Often starts at $100,000 to $150,000; many programs go to $2 million or more",
+        ],
         ["Vesting", "Individual or LLC/corporate entity allowed"],
         [
           "Loan Purpose",
@@ -122,6 +130,49 @@ const config: ProductPageConfig = {
         ],
       ],
       caption: "DSCR loan features and requirements",
+    },
+    {
+      type: "table",
+      heading: (
+        <>
+          DSCR <span className="text-brand-green">Down Payment</span> by
+          Situation
+        </>
+      ),
+      intro:
+        "Your credit score, the property's rent, and the property type set the down payment. These are typical starting points across DSCR lenders.",
+      compact: true,
+      headers: ["Your Situation", "Typical Down Payment"],
+      rows: [
+        ["740+ credit and rent that covers the payment", "From 15%"],
+        ["Credit around 660 to 739", "20% to 25%"],
+        ["Credit of 620 to 659", "30% to 35%"],
+        ["Rent falls short of the payment (DSCR under 1.0)", "25% or more"],
+        [
+          <>
+            Airbnb or{" "}
+            <Link
+              href="/home-loan/dscr-loan/short-term-rental"
+              className="font-semibold text-brand-green underline-offset-2 hover:underline"
+            >
+              short-term rental
+            </Link>
+          </>,
+          "Around 25%",
+        ],
+        [
+          <>
+            <Link
+              href="/home-loan/condotel-loan"
+              className="font-semibold text-brand-green underline-offset-2 hover:underline"
+            >
+              Condotel unit
+            </Link>
+          </>,
+          "30% to 40% as an investment",
+        ],
+      ],
+      caption: "Typical DSCR loan down payment by borrower and property type",
     },
     {
       type: "table",
@@ -156,6 +207,10 @@ const config: ProductPageConfig = {
       caption: "Example DSCR calculations and what they mean for qualifying",
     },
     {
+      type: "custom",
+      render: (bg) => <CountyRentTable bg={bg} />,
+    },
+    {
       type: "cards",
       heading: (
         <>
@@ -166,7 +221,7 @@ const config: ProductPageConfig = {
         {
           title: "Down Payment & Reserves",
           description:
-            "Plan on 20% down (25% for the best rates) plus 3–6 months of payments in reserves after closing.",
+            "Plan on 20% down (25% for better rates) plus 3–6 months of payments in reserves after closing.",
         },
         {
           title: "Credit Score",
@@ -283,6 +338,35 @@ const config: ProductPageConfig = {
       type: "table",
       heading: (
         <>
+          What Moves Your <span className="text-brand-green">DSCR Rate</span>
+        </>
+      ),
+      intro:
+        "Florida DSCR rates were commonly advertised from about 6.5% to the high 7s in 2026. Where you land depends on five things, and you control most of them.",
+      compact: true,
+      headers: ["Factor", "How to Get a Better Rate"],
+      rows: [
+        [
+          "Credit score",
+          "Pricing improves at each tier, with the best at 740+",
+        ],
+        ["Down payment", "25% down usually prices better than 20%"],
+        ["DSCR", "1.25 or higher earns the strongest pricing"],
+        [
+          "Prepayment penalty",
+          "A longer penalty lowers the rate. A common one is 5% of the balance in year one, dropping a point each year. Skip it if you plan to sell or refinance soon.",
+        ],
+        [
+          "Points",
+          "Paying upfront lowers the rate, which also raises your DSCR. It makes the most sense on a long hold.",
+        ],
+      ],
+      caption: "Factors that affect DSCR loan rates in Florida",
+    },
+    {
+      type: "table",
+      heading: (
+        <>
           DSCR vs. <span className="text-brand-green">Conventional</span>
         </>
       ),
@@ -391,7 +475,7 @@ const config: ProductPageConfig = {
     {
       question: "Do DSCR loans require 20% down?",
       answer:
-        "Most Florida DSCR programs require at least 20% down on a purchase, and the strongest pricing usually starts at 25%. A handful of programs go as low as 15% down for borrowers with excellent credit and a strong DSCR, while properties with weak cash flow (a DSCR under 1.0) usually require more than 20% down to offset the risk.",
+        "Most Florida DSCR programs require at least 20% down on a purchase, and the strongest pricing usually starts at 25%. Some programs go as low as 15% down for borrowers with excellent credit and a strong DSCR, while properties with weak cash flow (a DSCR under 1.0) usually require more than 20% down to offset the risk.",
     },
     {
       question: "What DSCR ratio do I need?",
@@ -403,6 +487,21 @@ const config: ProductPageConfig = {
         "Can I use a DSCR loan for an Airbnb or short-term rental in Florida?",
       answer:
         "Often, yes. Many DSCR programs accept short-term rental income, using either the appraiser's market rent schedule or documented booking history (such as 12 months of AirDNA or platform statements). Florida's vacation markets make this a popular strategy — just confirm the specific property's zoning and the community's short-term rental rules first, since programs and local ordinances vary.",
+    },
+    {
+      question: "Can I use a DSCR loan for a duplex or fourplex in Florida?",
+      answer:
+        "Yes. Two- to four-unit properties are standard for DSCR loans, and the rent from every unit counts toward the payment. That can make a duplex or fourplex easier to qualify than a single-family home at the same price. Some lenders also finance buildings with five to ten units.",
+    },
+    {
+      question: "Can a foreign national get a DSCR loan in Florida?",
+      answer:
+        "Yes. Foreign national DSCR programs qualify the loan on the property's rent and don't require a U.S. credit score or Social Security number. Expect a larger down payment and more reserves than a U.S. borrower would need.",
+    },
+    {
+      question: "How do I compare DSCR lenders in Florida?",
+      answer:
+        "Ask each lender for the same five things in writing: the rate and points, the prepayment penalty, the minimum DSCR, the reserves required, and how they count rent for your type of property. The lowest rate often comes with the longest penalty. A mortgage broker can price the same deal with several DSCR lenders at once, which helps when the property is a condo, a short-term rental, or close to a 1.0 ratio.",
     },
   ],
   closing: {
