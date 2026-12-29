@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:smoke": "playwright test tests/smoke.spec.ts"
+    "test:smoke": "playwright test tests/smoke.spec.ts",
+    "refresh:condos": "node scripts/export-condo-reserve-studies.mjs \"${TMPDIR:-/tmp}/condo-sirs.xlsx\" && python3 scripts/build-condo-lookup.py \"${TMPDIR:-/tmp}/condo-sirs.xlsx\""
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

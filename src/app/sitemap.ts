@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import condoData from "@/data/condos/fha-approved.json";
 import { siteConfig } from "@/lib/site";
 import { getAllPosts } from "@/lib/blog";
 import { team } from "@/app/(marketing)/team/teamData";
@@ -83,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/fha-approved-condos-florida`,
-      lastModified: new Date("2026-12-29"),
+      lastModified: new Date(condoData.asOf),
       changeFrequency: "weekly",
       priority: 0.9,
     },

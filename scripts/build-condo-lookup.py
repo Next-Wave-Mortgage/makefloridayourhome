@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Rebuild the data behind /fha-approved-condos-florida.
 
-Usage: python3 scripts/build-condo-lookup.py path/to/sirs-export.xlsx
+Run `npm run refresh:condos` to do both steps:
+  node scripts/export-condo-reserve-studies.mjs sirs.xlsx
+  python3 scripts/build-condo-lookup.py sirs.xlsx
 
 1. HUD's FHA condo list for Florida is fetched live (about 200 small pages).
-2. The state's reserve study (SIRS) list has to be exported by hand: open the
-   DBPR SIRS database, right-click the table, choose Export data.
+2. The state's reserve study (SIRS) list is read from the exported spreadsheet.
    https://www2.myfloridalicense.com/condos-timeshares-mobile-homes/condominiums-and-cooperatives-sirs-reporting/
 
 Writes public/data/florida-condos.json (searched in the browser) and
-src/data/condos/fha-approved.json (the server-rendered approved list).
+src/data/condos/fha-approved.json (the server-rendered approved list). If the
+numbers move far more than a month should allow, it stops without writing.
 """
 import collections
 import datetime
@@ -174,7 +176,10 @@ def build(hud, sirs):
         # HUD files single-unit approval projects under the status "Rejected".
         # https://entp.hud.gov/sfohlp/f17cndlfdhlpp.cfm?page=h
         single = bool(re.search(r"single[\s-]*unit|\bSUA\b|concentration\s+restricted", notes, re.I))
-        code = {"Approved": "A", "Expired": "E", "Withdrawn": "W"}.get(status, "S" if single else "R")
+        code = {
+            "Approved": "A", "Expired": "E", "Withdrawn": "W",
+            "Rejected": "S" if single else "R",
+        }[status]
         leasing = bool(re.search(r"leas|short.?term", notes, re.I) and re.search(r"ineligible|not eligible", notes, re.I))
         try:
             share = float(fha_share.strip("%"))
@@ -242,9 +247,31 @@ def build(hud, sirs):
     return records
 
 
+def check_change(records, sirs):
+    """Stop if a source looks broken instead of publishing a gutted list."""
+    old = json.loads((ROOT / "src/data/condos/fha-approved.json").read_text())
+    approved = sum(r["code"] == "A" for r in records)
+    problems = []
+    for label, before, after, low, high in (
+        ("Buildings", old["total"], len(records), 0.9, 1.25),
+        ("Reserve studies", old["reserveStudies"], len(sirs), 0.9, 1.4),
+        ("FHA-approved condos", len(old["approved"]), approved, 0.7, 1.5),
+    ):
+        print(f"{label}: {before} -> {after}")
+        if not before * low <= after <= before * high:
+            problems.append(f"{label} went from {before} to {after}")
+    for field in ("name", "zip"):
+        missing = sum(not r[field] for r in records) / len(records)
+        if missing > 0.1:
+            problems.append(f"{missing:.0%} of buildings have no {field}")
+    if problems:
+        raise SystemExit("STOPPED, nothing written. " + "; ".join(problems))
+
+
 def main():
     hud, sirs = fetch_hud(), read_sirs(sys.argv[1])
     records = build(hud, sirs)
+    check_change(records, sirs)
     as_of = datetime.date.today().isoformat()
     rows = [
         [r["name"], r["assoc"], r["street"], r["city"], r["county"], r["zip"], r["code"],

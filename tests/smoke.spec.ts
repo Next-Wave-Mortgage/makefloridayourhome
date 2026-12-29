@@ -3,6 +3,7 @@ import {
   buildMarketNotePrompt,
   type MarketNoteInput,
 } from "../src/lib/rate-market-note";
+import condoData from "../src/data/condos/fha-approved.json";
 import { normalizeFredObservations } from "../src/lib/rates";
 import {
   FLORIDA_COUNTIES,
@@ -596,12 +597,18 @@ test("mortgage rates page renders benchmark source and disclosure", async ({
 test("condo lookup finds a building and explains its FHA status", async ({
   page,
 }) => {
+  // The approval that ends last, so the test keeps working as others lapse.
+  const condo = [...condoData.approved].sort((a, b) =>
+    b.expires.localeCompare(a.expires),
+  )[0];
   await page.goto("/fha-approved-condos-florida");
   await page
     .getByLabel("Which building are you looking at?")
-    .fill("gatherings nona");
+    .fill(`${condo.name} ${condo.zip}`);
   await page
-    .getByRole("button", { name: /Gatherings at Lake Nona V / })
+    .getByRole("button", { name: `${condo.name} ` })
+    .filter({ hasText: "FHA-approved" })
+    .first()
     .click();
   await expect(
     page.getByText("You can use an FHA loan in this building."),
