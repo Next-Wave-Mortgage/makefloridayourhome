@@ -120,7 +120,7 @@ const freeTools = [
     href: "/hometown-heroes",
   },
   {
-    title: "105 Grants & Programs Guide",
+    title: "Florida Grants & Programs Guide",
     description:
       "The complete list of Florida first-time home buyer grants and programs.",
     href: "/learn/first-time-homebuyer/grants-and-programs",
